@@ -1,7 +1,10 @@
+import { PlayerSearch } from '@/components/PlayerSearch'
+import { formatLeague } from '@/lib/leagues'
 import { useQuery } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { BoundedNumberInput } from '@/components/BoundedNumberInput'
 import { ErrorBanner } from '@/components/ErrorBanner'
+import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { ValuationBadge } from '@/components/ValuationBadge'
 import {
   formatEurCompact,
@@ -97,13 +100,6 @@ function ScoutRadarPage() {
   const rangeStart = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1
   const rangeEnd = Math.min(total, page * PAGE_SIZE)
 
-  const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const formData = new FormData(e.currentTarget)
-    const raw = formData.get('search')
-    const trimmed = typeof raw === 'string' ? raw.trim() : ''
-    updateFilters({ search: trimmed.length > 0 ? trimmed : undefined })
-  }
 
   return (
     <div className="space-y-4">
@@ -114,7 +110,7 @@ function ScoutRadarPage() {
           </h1>
           <p className="text-xs text-neutral-600">
             Compare actual Transfermarkt market value against model-predicted
-            fair value across the dataset.
+            fair value across the dataset. Radar memakai prediksi out-of-fold atau holdout; label valuasi memakai margin bisnis, bukan tingkat kepastian. Rentang empiris dan penjelasan tersedia pada detail pemain.
           </p>
         </div>
 
@@ -173,40 +169,9 @@ function ScoutRadarPage() {
       {/* Filters */}
       <div className="rounded border border-neutral-300 bg-white p-3">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5">
-          <form onSubmit={handleSearchSubmit} className="sm:col-span-2">
-            <label
-              htmlFor="scout-search"
-              className="block text-[11px] font-medium uppercase text-neutral-600"
-            >
-              Player / Club Search
-            </label>
-            <div className="mt-1 flex gap-1.5">
-              <input
-                key={searchParams.search ?? '__empty__'}
-                id="scout-search"
-                name="search"
-                type="text"
-                defaultValue={searchParams.search ?? ''}
-                placeholder="Name or club..."
-                className="w-full rounded border border-neutral-300 bg-white px-2.5 py-1.5 text-sm text-neutral-900"
-              />
-              <button
-                type="submit"
-                className="rounded border border-neutral-800 bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-neutral-800"
-              >
-                Go
-              </button>
-              {searchParams.search ? (
-                <button
-                  type="button"
-                  onClick={() => updateFilters({ search: undefined })}
-                  className="rounded border border-neutral-300 bg-white px-2.5 py-1.5 text-xs text-neutral-700 hover:bg-neutral-100"
-                >
-                  Clear
-                </button>
-              ) : null}
-            </div>
-          </form>
+          <PlayerSearch key={searchParams.search ?? ''} value={searchParams.search ?? ''}
+            onSearch={(query) => updateFilters({ search: query || undefined })}
+            onSelect={(player) => { void navigate({ to: '/players/$playerId', params: { playerId: String(player.player_id) }, search: inspectorSearch }) }} />
 
           <div>
             <label
@@ -239,7 +204,7 @@ function ScoutRadarPage() {
               htmlFor="scout-league"
               className="block text-[11px] font-medium uppercase text-neutral-600"
             >
-              League Group
+              Liga
             </label>
             <select
               id="scout-league"
@@ -254,7 +219,7 @@ function ScoutRadarPage() {
               <option value="">All Leagues</option>
               {leagues.map((lg) => (
                 <option key={lg} value={lg}>
-                  {lg}
+                  {formatLeague(lg)}
                 </option>
               ))}
             </select>
@@ -427,7 +392,7 @@ function ScoutRadarPage() {
           <table className="w-full border-collapse text-left text-sm">
             <thead className="border-b border-neutral-300 bg-neutral-100 text-xs uppercase text-neutral-600">
               <tr>
-                <th className="px-3 py-2 font-medium">Player / Club</th>
+                <th className="px-3 py-2 font-medium">Player / Club at Valuation</th>
                 <th className="px-3 py-2 font-medium">Pos</th>
                 <th className="px-3 py-2 text-right font-medium">Age</th>
                 <th className="px-3 py-2 text-right font-medium">Contract</th>
@@ -466,16 +431,27 @@ function ScoutRadarPage() {
                     className="hover:bg-neutral-50"
                   >
                     <td className="px-3 py-2">
-                      <Link
-                        to="/players/$playerId"
-                        params={{ playerId: String(player.player_id) }}
-                        search={inspectorSearch}
-                        className="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2 hover:decoration-neutral-900"
-                      >
-                        {player.name}
-                      </Link>
-                      <div className="text-xs text-neutral-500">
-                        {player.current_club_name} · {player.league_group}
+                      <div className="flex items-center gap-3">
+                        <PlayerAvatar
+                          src={player.image_url}
+                          name={player.name}
+                          size="sm"
+                          shape="circle"
+                        />
+                        <div className="min-w-0">
+                          <Link
+                            to="/players/$playerId"
+                            params={{ playerId: String(player.player_id) }}
+                            search={inspectorSearch}
+                            className="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2 hover:decoration-neutral-900"
+                          >
+                            {player.name}
+                          </Link>
+                          <div className="text-xs text-neutral-500">
+                            {player.current_club_name} ·{' '}
+                            {formatLeague(player.league_group)}
+                          </div>
+                        </div>
                       </div>
                     </td>
                     <td className="px-3 py-2 text-neutral-700">
@@ -507,6 +483,7 @@ function ScoutRadarPage() {
                     </td>
                     <td className="px-3 py-2">
                       <ValuationBadge status={player.valuation_status} />
+                      <p className="mt-1 text-xs text-neutral-600">{player.outside_prediction_interval === null ? 'Belum dikalibrasi' : player.outside_prediction_interval ? 'Di luar rentang empiris' : 'Di dalam rentang empiris'}</p>
                     </td>
                     <td className="px-3 py-2 text-right">
                       <Link

@@ -5,6 +5,8 @@ from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from backend.config import CORS_ORIGINS, DATA_PATH, MODELS_DIR, RAW_PLAYERS_PATH
 from backend.schemas import (
@@ -16,6 +18,7 @@ from backend.schemas import (
     PredictRequest,
     PredictResponse,
     ValuationStatus,
+    PlayerSuggestionsResponse,
 )
 from backend.services.predictor import FairValueService
 
@@ -48,6 +51,14 @@ app.add_middleware(
 )
 
 
+@app.exception_handler(RequestValidationError)
+async def validation_error_handler(request: Request, exc: RequestValidationError):
+    # Raw JSON can parse 1e309/NaN as non-finite values; never echo them into a JSON error response.
+    return JSONResponse(status_code=422, content={'detail': [
+        {key: error[key] for key in ('loc', 'msg', 'type')} for error in exc.errors()
+    ]})
+
+
 def _get_service(request: Request) -> FairValueService:
     return request.app.state.service
 
@@ -77,7 +88,7 @@ def list_players(
     status: ValuationStatus | None = Query(default=None),
     is_top5_league: int | None = Query(default=None, ge=0, le=1),
     max_age: float | None = Query(default=None, ge=14, le=55),
-    max_contract_months: float | None = Query(default=None, ge=0),
+    max_contract_months: float | None = Query(default=None, ge=0, allow_inf_nan=False),
     fair_margin_pct: float = Query(default=10.0, ge=0, le=100),
     sort_by: Literal[
         "market_value_in_eur",
@@ -106,6 +117,11 @@ def list_players(
         limit=limit,
         offset=offset,
     )
+
+
+@app.get('/players/suggestions', response_model=PlayerSuggestionsResponse)
+def suggest_players(request: Request, search: str = Query(min_length=1, max_length=100), limit: int = Query(default=8, ge=1, le=10)):
+    return _get_service(request).suggest_players(search, limit)
 
 
 @app.get("/players/{player_id}", response_model=PlayerRecord)
@@ -150,15 +166,7 @@ def predict_player(
     include_shap: bool = Query(default=True),
 ) -> PlayerPredictResponse:
     service = _get_service(request)
-    player = service.get_player(player_id, fair_margin_pct=fair_margin_pct)
-    if player is None:
+    result = service.predict_player(player_id, fair_margin_pct, include_shap)
+    if result is None:
         raise HTTPException(status_code=404, detail=f"Player {player_id} not found")
-
-    features = player.model_dump(include=set(service.feature_cols))
-    prediction = service.predict(
-        features=features,
-        actual_market_value_eur=player.market_value_in_eur,
-        fair_margin_pct=fair_margin_pct,
-        include_shap=include_shap,
-    )
-    return PlayerPredictResponse(player=player, prediction=prediction)
+    return result

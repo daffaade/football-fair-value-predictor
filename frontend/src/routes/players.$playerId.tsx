@@ -1,3 +1,5 @@
+import { UncertaintySummary } from '@/components/UncertaintySummary'
+import { formatLeague, formatPredictionSource } from '@/lib/leagues'
 import { useQuery } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { BoundedNumberInput } from '@/components/BoundedNumberInput'
@@ -168,9 +170,9 @@ function PlayerInspectorPage() {
                   </h1>
                   <p className="text-sm text-neutral-600">
                     {query.data.player.current_club_name} ·{' '}
-                    {query.data.player.league_group} ·{' '}
-                    {query.data.player.position} · Season{' '}
-                    {query.data.player.last_season}
+                    {formatLeague(query.data.player.league_group)} ·{' '}
+                    {query.data.player.position} · Valuasi{' '}
+                    {query.data.player.valuation_date ?? 'tanggal tidak tersedia'}
                   </p>
                 </div>
               </div>
@@ -182,6 +184,7 @@ function PlayerInspectorPage() {
             </div>
           </div>
 
+          <p className="text-xs text-neutral-600">{formatPredictionSource(query.data.prediction.prediction_source)}. SHAP menjelaskan model yang sama dengan estimasi ini.</p>
           {/* Summary Cards */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded border border-neutral-300 bg-white p-3">
@@ -244,6 +247,7 @@ function PlayerInspectorPage() {
             </div>
           </div>
 
+          <UncertaintySummary interval={query.data.prediction.prediction_interval} outside={query.data.prediction.valuation?.outside_prediction_interval} />
           {/* 3-Model Comparison */}
           <section className="space-y-2">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-neutral-700">
@@ -273,7 +277,7 @@ function PlayerInspectorPage() {
               {INSPECTOR_FEATURES.map((key) => {
                 const rawVal = query.data.player[key]
                 const displayVal =
-                  key === 'is_top5_league'
+                  key === 'league_group' ? formatLeague(String(rawVal)) : key === 'is_top5_league'
                     ? rawVal === 1
                       ? 'Yes (1)'
                       : 'No (0)'

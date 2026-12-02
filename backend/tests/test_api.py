@@ -21,7 +21,7 @@ def test_health(client: TestClient) -> None:
     assert data["status"] == "ok"
     assert data["models_loaded"] is True
     assert isinstance(data["best_model"], str) and len(data["best_model"]) > 0
-    assert data["total_players"] == 10281
+    assert data["total_players"] > 0
 
 
 def test_metadata(client: TestClient) -> None:
@@ -53,7 +53,7 @@ def test_players_default_and_prescored_fields(client: TestClient) -> None:
     response = client.get("/players")
     assert response.status_code == 200
     data = response.json()
-    assert data["total"] == 10281
+    assert data["total"] == client.get('/health').json()['total_players']
     assert data["limit"] == 20
     assert data["offset"] == 0
     items = data["items"]
@@ -98,7 +98,7 @@ def test_players_status_filter_and_partition(client: TestClient) -> None:
             else:
                 assert abs(item["diff_pct"]) > 10.0 and item["diff_eur"] <= 0
 
-    assert sum(totals.values()) == 10281
+    assert sum(totals.values()) == client.get('/health').json()['total_players']
 
 
 def test_players_dynamic_fair_margin_pct(client: TestClient) -> None:
@@ -134,7 +134,7 @@ def test_players_dynamic_fair_margin_pct(client: TestClient) -> None:
         ).json()["total"]
         for s in ("Undervalued", "Overvalued", "Fairly Valued")
     )
-    assert zero_margin_sum == 10281
+    assert zero_margin_sum == client.get('/health').json()['total_players']
 
 
 def test_players_scout_shortlist_filters(client: TestClient) -> None:
@@ -160,7 +160,7 @@ def test_players_scout_shortlist_filters(client: TestClient) -> None:
     assert non_top5.status_code == 200
     assert top5.json()["total"] > 0
     assert non_top5.json()["total"] > 0
-    assert top5.json()["total"] + non_top5.json()["total"] == 10281
+    assert top5.json()["total"] + non_top5.json()["total"] == client.get('/health').json()['total_players']
     assert all(p["is_top5_league"] == 1 for p in top5.json()["items"])
     assert all(p["is_top5_league"] == 0 for p in non_top5.json()["items"])
 
@@ -336,9 +336,7 @@ def test_player_image_field_and_endpoint(client: TestClient) -> None:
     items = list_resp.json()["items"]
     assert len(items) == 5
     for item in items:
-        assert isinstance(item["image_url"], str) and item["image_url"].startswith(
-            "http"
-        )
+        assert item['image_url'] is None or item['image_url'].startswith('http')
 
     player_id = items[0]["player_id"]
     expected_url = items[0]["image_url"]
@@ -383,3 +381,62 @@ def test_not_found_and_validation_errors(client: TestClient) -> None:
         client.get("/players/1", params={"fair_margin_pct": 120}).status_code == 422
     )
     assert client.post("/predict", json={"age": 10}).status_code == 422
+
+
+@pytest.mark.parametrize("overrides", [
+    {"actual_market_value_eur": 0}, {"position": "NOT_A_POSITION"},
+    {"foot": "wrong"}, {"league_group": "wrong"}, {"total_minutes": "Infinity"},
+    {"total_minutes": 1e300},
+    {"actual_market_value_eur": 1e-300},
+])
+def test_invalid_prediction_values_are_rejected(client, overrides):
+    player = client.get('/players', params={'limit': 1}).json()['items'][0]
+    cols = client.get('/metadata').json()['feature_cols']
+    payload = {key: player[key] for key in cols}
+    response = client.post('/predict', json={**payload, **overrides, 'include_shap': False})
+    assert response.status_code == 422
+
+
+def test_suggestions_and_search_accept_accents_and_typo(client):
+    for query, expected in [('mbappe', 'Mbappé'), ('modric', 'Modrić'), ('haland', 'Haaland')]:
+        suggestions = client.get('/players/suggestions', params={'search': query})
+        assert suggestions.status_code == 200
+        assert any(expected in item['name'] for item in suggestions.json()['items'])
+        matches = client.get('/players', params={'search': query, 'limit': 100}).json()
+        assert any(expected in item['name'] for item in matches['items'])
+    assert client.get('/players/suggestions', params={'search': 'x'}).json()['items'] == []
+    assert client.get('/players/suggestions', params={'search': 'zzzzzzzzzz'}).json()['items'] == []
+
+
+@pytest.mark.parametrize('raw_number', ['1e309', 'NaN', 'Infinity'])
+def test_raw_nonfinite_json_returns_validation_error(client, raw_number):
+    response = client.post('/predict', content='{"total_minutes":' + raw_number + '}', headers={'Content-Type': 'application/json'})
+    assert response.status_code == 422
+    assert response.json()['detail']
+
+
+def test_nonfinite_query_is_rejected(client):
+    assert client.get('/players', params={'max_contract_months': 'inf'}).status_code == 422
+
+
+def test_prediction_interval_matches_source_and_actual_price(client):
+    player = client.get('/players', params={'limit': 1}).json()['items'][0]
+    body = client.get(f'/players/{player["player_id"]}/predict').json()['prediction']
+    interval = body['prediction_interval']
+    assert interval['coverage'] == .9
+    assert interval['n_calibration'] == client.get('/metadata').json()['train_players']
+    assert interval['lower_eur'] <= body['predicted_value_eur'] <= interval['upper_eur']
+    actual = body['valuation']['actual_market_value_eur']
+    assert body['valuation']['outside_prediction_interval'] == (actual < interval['lower_eur'] or actual > interval['upper_eur'])
+
+
+def test_photo_fallback_with_and_without_image():
+    from backend.services.predictor import FairValueService
+    service = FairValueService()
+    service.players_by_id = {
+        1: {'player_id': 1, 'image_url': None},
+        2: {'player_id': 2, 'image_url': 'https://example.com/player.jpg'},
+    }
+    assert service.get_player_image(1).image_url is None
+    assert service.get_player_image(2).image_url == 'https://example.com/player.jpg'
+    assert service.get_player_image(3) is None

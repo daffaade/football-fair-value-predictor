@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query'
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import {
   Link,
   Outlet,
@@ -7,7 +6,6 @@ import {
   useSearch,
 } from '@tanstack/react-router'
 import type { ErrorComponentProps } from '@tanstack/react-router'
-import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 import { healthQueryOptions } from '@/lib/queries'
 import type { RouterContext } from '@/router'
 
@@ -104,13 +102,6 @@ function RootLayout() {
       <main className="mx-auto max-w-7xl px-4 py-6">
         <Outlet />
       </main>
-
-      {import.meta.env.DEV ? (
-        <>
-          <TanStackRouterDevtools position="bottom-left" />
-          <ReactQueryDevtools buttonPosition="bottom-right" />
-        </>
-      ) : null}
     </div>
   )
 }

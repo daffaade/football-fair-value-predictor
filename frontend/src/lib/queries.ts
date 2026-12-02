@@ -10,7 +10,18 @@ import type {
   PlayersListResponse,
   PredictRequest,
   PredictResponse,
+  PlayerSuggestion,
 } from '@/lib/types'
+
+export function playerSuggestionsQueryOptions(search: string) {
+  return queryOptions({
+    queryKey: ['player-suggestions', search],
+    queryFn: ({ signal }) => apiFetch<{ items: PlayerSuggestion[] }>('/players/suggestions', { params: { search, limit: 8 }, signal }),
+    enabled: search.trim().length >= 2,
+    staleTime: 60_000,
+    retry: false,
+  })
+}
 
 export function healthQueryOptions() {
   return queryOptions({
@@ -87,9 +98,20 @@ export function playerImageQueryOptions(playerId: number) {
 
 export function predictPlayerFeatures(
   payload: PredictRequest,
+  signal?: AbortSignal,
 ): Promise<PredictResponse> {
   return apiFetch<PredictResponse>('/predict', {
     method: 'POST',
     body: payload,
+    signal,
+  })
+}
+
+export function simulatePredictQueryOptions(payload: PredictRequest) {
+  return queryOptions({
+    queryKey: ['simulate-predict', payload],
+    queryFn: ({ signal }) => predictPlayerFeatures(payload, signal),
+    placeholderData: keepPreviousData,
+    staleTime: 60_000,
   })
 }
