@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { BoundedNumberInput } from '@/components/BoundedNumberInput'
 import { ErrorBanner } from '@/components/ErrorBanner'
+import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { ValuationBadge } from '@/components/ValuationBadge'
 import {
   formatEurCompact,
@@ -466,16 +467,26 @@ function ScoutRadarPage() {
                     className="hover:bg-neutral-50"
                   >
                     <td className="px-3 py-2">
-                      <Link
-                        to="/players/$playerId"
-                        params={{ playerId: String(player.player_id) }}
-                        search={inspectorSearch}
-                        className="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2 hover:decoration-neutral-900"
-                      >
-                        {player.name}
-                      </Link>
-                      <div className="text-xs text-neutral-500">
-                        {player.current_club_name} · {player.league_group}
+                      <div className="flex items-center gap-3">
+                        <PlayerAvatar
+                          src={player.image_url}
+                          name={player.name}
+                          size="sm"
+                          shape="circle"
+                        />
+                        <div className="min-w-0">
+                          <Link
+                            to="/players/$playerId"
+                            params={{ playerId: String(player.player_id) }}
+                            search={inspectorSearch}
+                            className="font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2 hover:decoration-neutral-900"
+                          >
+                            {player.name}
+                          </Link>
+                          <div className="text-xs text-neutral-500">
+                            {player.current_club_name} · {player.league_group}
+                          </div>
+                        </div>
                       </div>
                     </td>
                     <td className="px-3 py-2 text-neutral-700">

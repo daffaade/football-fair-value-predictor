@@ -87,9 +87,20 @@ export function playerImageQueryOptions(playerId: number) {
 
 export function predictPlayerFeatures(
   payload: PredictRequest,
+  signal?: AbortSignal,
 ): Promise<PredictResponse> {
   return apiFetch<PredictResponse>('/predict', {
     method: 'POST',
     body: payload,
+    signal,
+  })
+}
+
+export function simulatePredictQueryOptions(payload: PredictRequest) {
+  return queryOptions({
+    queryKey: ['simulate-predict', payload],
+    queryFn: ({ signal }) => predictPlayerFeatures(payload, signal),
+    placeholderData: keepPreviousData,
+    staleTime: 60_000,
   })
 }
