@@ -227,7 +227,9 @@ function PlayerInspectorPage() {
                   </span>
                 </div>
               ) : (
-                <div className="mt-1 text-xl font-bold text-neutral-400">—</div>
+                <div className="mt-1 text-xl font-bold text-neutral-400">
+                  N/A
+                </div>
               )}
             </div>
 
@@ -241,7 +243,7 @@ function PlayerInspectorPage() {
                     status={query.data.prediction.valuation.status}
                   />
                 ) : (
-                  '—'
+                  'N/A'
                 )}
               </div>
             </div>

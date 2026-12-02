@@ -33,13 +33,13 @@ const ACADEMIC_REFERENCES = [
 
 function formatMetricValue(value: string | number | undefined): string {
   if (value === undefined) {
-    return '—'
+    return 'N/A'
   }
   if (typeof value === 'string') {
     return value
   }
   if (!Number.isFinite(value)) {
-    return '—'
+    return 'N/A'
   }
   if (Math.abs(value) >= 1000) {
     return Math.round(value).toLocaleString()
@@ -84,7 +84,7 @@ function BenchmarksPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-xl font-bold text-neutral-900">
-          Model Lab — Benchmarks, Parameters & Methodology
+          Model Lab: Benchmarks, Parameters & Methodology
         </h1>
         <p className="text-xs text-neutral-600">
           Live metadata from trained artifacts (best model:{' '}
@@ -231,13 +231,13 @@ function BenchmarksPage() {
                         {feat}
                       </td>
                       <td className="px-3 py-1.5 text-right tabular-nums text-neutral-700">
-                        {range ? range.min.toLocaleString() : '—'}
+                        {range ? range.min.toLocaleString() : 'N/A'}
                       </td>
                       <td className="px-3 py-1.5 text-right tabular-nums text-neutral-900">
-                        {range ? Number(range.median.toFixed(2)).toLocaleString() : '—'}
+                        {range ? Number(range.median.toFixed(2)).toLocaleString() : 'N/A'}
                       </td>
                       <td className="px-3 py-1.5 text-right tabular-nums text-neutral-700">
-                        {range ? range.max.toLocaleString() : '—'}
+                        {range ? range.max.toLocaleString() : 'N/A'}
                       </td>
                     </tr>
                   )

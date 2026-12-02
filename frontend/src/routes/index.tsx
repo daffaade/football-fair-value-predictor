@@ -106,7 +106,7 @@ function ScoutRadarPage() {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <h1 className="text-xl font-bold text-neutral-900">
-            Scout Radar — Fair Market Value Shortlist
+            Scout Radar: Fair Market Value Shortlist
           </h1>
           <p className="text-xs text-neutral-600">
             Compare actual Transfermarkt market value against model-predicted

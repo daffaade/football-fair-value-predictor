@@ -28,7 +28,7 @@ const FEATURE_LABELS: Record<string, string> = {
 
 export function formatEurCompact(value: number | null | undefined): string {
   if (value === null || value === undefined || !Number.isFinite(value)) {
-    return '—'
+    return 'N/A'
   }
 
   const sign = value < 0 ? '-' : ''
@@ -50,7 +50,7 @@ export function formatSignedEurCompact(
   value: number | null | undefined,
 ): string {
   if (value === null || value === undefined || !Number.isFinite(value)) {
-    return '—'
+    return 'N/A'
   }
   if (value > 0) {
     return `+${formatEurCompact(value)}`
@@ -60,7 +60,7 @@ export function formatSignedEurCompact(
 
 export function formatSignedPct(value: number | null | undefined): string {
   if (value === null || value === undefined || !Number.isFinite(value)) {
-    return '—'
+    return 'N/A'
   }
   const sign = value > 0 ? '+' : ''
   return `${sign}${value.toFixed(1)}%`
