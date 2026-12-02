@@ -1,0 +1,2178 @@
+{
+  "active": true,
+  "decision": {
+    "promoted": false,
+    "baseline_cv": {
+      "rmse_log": 0.6288881771616365,
+      "gap_log": 0.21149005907599405,
+      "train_rmse_log": 0.4173981180856424,
+      "fold_rmse_log": [
+        0.6295148462777035,
+        0.6138134278394443,
+        0.6429670106256488,
+        0.6087322953143252,
+        0.6494133057510606
+      ],
+      "mae_eur": 1739737.9564561783,
+      "band_mae_eur": [
+        271763.8786511973,
+        1091969.4634422548,
+        4224171.31261392,
+        12291293.531630773
+      ]
+    },
+    "selected_cv": {
+      "rmse_log": 0.6288881771616365,
+      "gap_log": 0.21149005907599405,
+      "train_rmse_log": 0.4173981180856424,
+      "fold_rmse_log": [
+        0.6295148462777035,
+        0.6138134278394443,
+        0.6429670106256488,
+        0.6087322953143252,
+        0.6494133057510606
+      ],
+      "mae_eur": 1739737.9564561783,
+      "band_mae_eur": [
+        271763.8786511973,
+        1091969.4634422548,
+        4224171.31261392,
+        12291293.531630773
+      ]
+    },
+    "selected_params": {
+      "model__subsample": 0.8,
+      "model__reg_lambda": 1.0,
+      "model__reg_alpha": 0.5,
+      "model__n_estimators": 600,
+      "model__min_child_weight": 20,
+      "model__max_depth": 6,
+      "model__learning_rate": 0.03,
+      "model__colsample_bytree": 0.7
+    },
+    "trials": 24,
+    "eligible_candidates": 0,
+    "gate": "CV RMSE -0.001; >=4/5 folds improve; gap -0.01; MAE <=+1%; each price band <=+5%",
+    "decision_source": "train_cv_only",
+    "decided_at_utc": "2026-12-02T13:48:47.982528+00:00",
+    "phase": "focused",
+    "screening_trials": 32,
+    "total_trials": 56,
+    "holdout_before": {
+      "Model": "XGBoost",
+      "Train_R2_Log": 0.9230408068818076,
+      "R2_Log": 0.8412634429087994,
+      "Overfit_Gap_Log": 0.08177736397300817,
+      "RMSE_Log": 0.6250779204859512,
+      "MAE_Log": 0.4745436899930856,
+      "Train_R2_EUR": 0.9316521830799194,
+      "R2_EUR": 0.8536533210506407,
+      "RMSE_EUR": 3874472.9143144717,
+      "MAE_EUR": 1576590.166704794
+    },
+    "holdout_after": {
+      "Model": "XGBoost",
+      "Train_R2_Log": 0.9230408068818076,
+      "R2_Log": 0.8412634429087994,
+      "Overfit_Gap_Log": 0.08177736397300817,
+      "RMSE_Log": 0.6250779204859512,
+      "MAE_Log": 0.4745436899930856,
+      "Train_R2_EUR": 0.9316521830799194,
+      "R2_EUR": 0.8536533210506407,
+      "RMSE_EUR": 3874472.9143144717,
+      "MAE_EUR": 1576590.166704794
+    },
+    "holdout_empirical_coverage": 0.8946850393700787,
+    "holdout_coverage_used_for_selection": false
+  },
+  "candidates": [
+    {
+      "params": {
+        "model__subsample": 0.9,
+        "model__reg_lambda": 10.0,
+        "model__reg_alpha": 0.5,
+        "model__n_estimators": 1000,
+        "model__min_child_weight": 30,
+        "model__max_depth": 6,
+        "model__learning_rate": 0.03,
+        "model__colsample_bytree": 0.7
+      },
+      "cv": {
+        "rmse_log": 0.6273777325118296,
+        "gap_log": 0.2365098469477952,
+        "train_rmse_log": 0.3908678855640344,
+        "fold_rmse_log": [
+          0.6271784318201162,
+          0.6092742735740868,
+          0.6403585263192828,
+          0.6070756927617073,
+          0.653001738083955
+        ],
+        "mae_eur": 1705032.3501176469,
+        "band_mae_eur": [
+          273016.8895105687,
+          1099031.8775996529,
+          4188819.5010428675,
+          11706863.294512274
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "Validation/train RMSE gap improvement is below 0.01"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 10.0,
+        "model__reg_alpha": 0.5,
+        "model__n_estimators": 1000,
+        "model__min_child_weight": 30,
+        "model__max_depth": 6,
+        "model__learning_rate": 0.03,
+        "model__colsample_bytree": 0.7
+      },
+      "cv": {
+        "rmse_log": 0.6281171695566998,
+        "gap_log": 0.23730696915760968,
+        "train_rmse_log": 0.39081020039909015,
+        "fold_rmse_log": [
+          0.6256030329477984,
+          0.6151704478035658,
+          0.6401645500055376,
+          0.6057714977021413,
+          0.6538763193244562
+        ],
+        "mae_eur": 1711587.444480859,
+        "band_mae_eur": [
+          273838.30949410604,
+          1096970.1392302394,
+          4199576.163441164,
+          11801821.244064633
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve",
+        "Validation/train RMSE gap improvement is below 0.01"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.9,
+        "model__reg_lambda": 5.0,
+        "model__reg_alpha": 2.0,
+        "model__n_estimators": 1000,
+        "model__min_child_weight": 20,
+        "model__max_depth": 5,
+        "model__learning_rate": 0.03,
+        "model__colsample_bytree": 0.8
+      },
+      "cv": {
+        "rmse_log": 0.6284298461904745,
+        "gap_log": 0.19925571446128942,
+        "train_rmse_log": 0.42917413172918506,
+        "fold_rmse_log": [
+          0.6267823313787733,
+          0.6157154598875216,
+          0.6412740696057427,
+          0.6082247930957196,
+          0.6501525769846154
+        ],
+        "mae_eur": 1719999.7402531425,
+        "band_mae_eur": [
+          274045.46003446414,
+          1099434.7900120767,
+          4178001.4891347648,
+          11989928.699521339
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 10.0,
+        "model__reg_alpha": 2.0,
+        "model__n_estimators": 1000,
+        "model__min_child_weight": 20,
+        "model__max_depth": 6,
+        "model__learning_rate": 0.03,
+        "model__colsample_bytree": 0.7
+      },
+      "cv": {
+        "rmse_log": 0.6291879988142597,
+        "gap_log": 0.25370193893727605,
+        "train_rmse_log": 0.37548605987698364,
+        "fold_rmse_log": [
+          0.6266663348371122,
+          0.6155390988082817,
+          0.6425248412724143,
+          0.6063822488754513,
+          0.654827470278039
+        ],
+        "mae_eur": 1716957.3317654906,
+        "band_mae_eur": [
+          274432.882246196,
+          1095452.6766933203,
+          4193342.903054838,
+          11916342.277103236
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve",
+        "Validation/train RMSE gap improvement is below 0.01"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 5.0,
+        "model__reg_alpha": 0.5,
+        "model__n_estimators": 800,
+        "model__min_child_weight": 20,
+        "model__max_depth": 6,
+        "model__learning_rate": 0.02,
+        "model__colsample_bytree": 0.7
+      },
+      "cv": {
+        "rmse_log": 0.6294904397180796,
+        "gap_log": 0.1852758826562504,
+        "train_rmse_log": 0.4442145570618292,
+        "fold_rmse_log": [
+          0.6286836317766386,
+          0.614263671390132,
+          0.6431753098687641,
+          0.608931743092577,
+          0.6523978424622866
+        ],
+        "mae_eur": 1751178.5261647343,
+        "band_mae_eur": [
+          272017.3161338216,
+          1094756.9545663442,
+          4270215.321705202,
+          12365181.688775765
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 20.0,
+        "model__reg_alpha": 0.5,
+        "model__n_estimators": 1000,
+        "model__min_child_weight": 30,
+        "model__max_depth": 6,
+        "model__learning_rate": 0.03,
+        "model__colsample_bytree": 0.7
+      },
+      "cv": {
+        "rmse_log": 0.6296023911563677,
+        "gap_log": 0.22275566882302245,
+        "train_rmse_log": 0.4068467223333453,
+        "fold_rmse_log": [
+          0.6286102763733153,
+          0.6187329958250876,
+          0.6402837939023912,
+          0.6053252510496737,
+          0.6550596386313715
+        ],
+        "mae_eur": 1720532.644307348,
+        "band_mae_eur": [
+          274664.77535115223,
+          1103066.7653729597,
+          4223029.382301415,
+          11863176.090258287
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve",
+        "Validation/train RMSE gap improvement is below 0.01"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 5.0,
+        "model__reg_alpha": 0.5,
+        "model__n_estimators": 1000,
+        "model__min_child_weight": 20,
+        "model__max_depth": 5,
+        "model__learning_rate": 0.02,
+        "model__colsample_bytree": 0.7
+      },
+      "cv": {
+        "rmse_log": 0.6300841668823047,
+        "gap_log": 0.15461634096089616,
+        "train_rmse_log": 0.47546782592140857,
+        "fold_rmse_log": [
+          0.6290390497953953,
+          0.6156342478981099,
+          0.644459946486521,
+          0.6083457992215148,
+          0.6529417910099832
+        ],
+        "mae_eur": 1741857.3991282429,
+        "band_mae_eur": [
+          271335.66180152085,
+          1099694.7222803263,
+          4253459.71820871,
+          12218315.987719832
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 10.0,
+        "model__reg_alpha": 1.0,
+        "model__n_estimators": 800,
+        "model__min_child_weight": 30,
+        "model__max_depth": 6,
+        "model__learning_rate": 0.03,
+        "model__colsample_bytree": 0.8
+      },
+      "cv": {
+        "rmse_log": 0.6304704516469055,
+        "gap_log": 0.2123810913778758,
+        "train_rmse_log": 0.4180893602690297,
+        "fold_rmse_log": [
+          0.6279963010991728,
+          0.6180203863343122,
+          0.640884044321048,
+          0.6083785116338746,
+          0.6570730148461201
+        ],
+        "mae_eur": 1727623.564735663,
+        "band_mae_eur": [
+          275344.4516382773,
+          1100263.572910691,
+          4252189.444762458,
+          11927848.566340132
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve",
+        "Validation/train RMSE gap improvement is below 0.01"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.9,
+        "model__reg_lambda": 20.0,
+        "model__reg_alpha": 2.0,
+        "model__n_estimators": 1000,
+        "model__min_child_weight": 50,
+        "model__max_depth": 6,
+        "model__learning_rate": 0.03,
+        "model__colsample_bytree": 0.7
+      },
+      "cv": {
+        "rmse_log": 0.631721260542766,
+        "gap_log": 0.1965406180317043,
+        "train_rmse_log": 0.4351806425110617,
+        "fold_rmse_log": [
+          0.6291101936439991,
+          0.6165519241346731,
+          0.6443391651163398,
+          0.6104131283879144,
+          0.6581918914309033
+        ],
+        "mae_eur": 1712797.4125125264,
+        "band_mae_eur": [
+          277150.48609768716,
+          1114050.9357654813,
+          4223349.650700136,
+          11641062.33699725
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 10.0,
+        "model__reg_alpha": 1.0,
+        "model__n_estimators": 1000,
+        "model__min_child_weight": 20,
+        "model__max_depth": 5,
+        "model__learning_rate": 0.02,
+        "model__colsample_bytree": 0.8
+      },
+      "cv": {
+        "rmse_log": 0.6318484327844753,
+        "gap_log": 0.14832652151158776,
+        "train_rmse_log": 0.4835219112728876,
+        "fold_rmse_log": [
+          0.6298092264628732,
+          0.6181007909216157,
+          0.6470398551756632,
+          0.6116003763394506,
+          0.6526919150227736
+        ],
+        "mae_eur": 1740426.8827397204,
+        "band_mae_eur": [
+          273209.65342665004,
+          1101716.5605603503,
+          4274733.6328001255,
+          12112545.29962748
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 20.0,
+        "model__reg_alpha": 1.0,
+        "model__n_estimators": 600,
+        "model__min_child_weight": 30,
+        "model__max_depth": 6,
+        "model__learning_rate": 0.03,
+        "model__colsample_bytree": 0.8
+      },
+      "cv": {
+        "rmse_log": 0.6327258200522732,
+        "gap_log": 0.16078613629785676,
+        "train_rmse_log": 0.4719396837544164,
+        "fold_rmse_log": [
+          0.6313048115880109,
+          0.6217608221054598,
+          0.6445359196794197,
+          0.611381402421044,
+          0.6546461444674313
+        ],
+        "mae_eur": 1740323.3223425052,
+        "band_mae_eur": [
+          273471.1675710538,
+          1108873.7534472027,
+          4309737.891379289,
+          11982731.521344272
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 10.0,
+        "model__reg_alpha": 0.5,
+        "model__n_estimators": 1000,
+        "model__min_child_weight": 50,
+        "model__max_depth": 6,
+        "model__learning_rate": 0.02,
+        "model__colsample_bytree": 0.8
+      },
+      "cv": {
+        "rmse_log": 0.6327576847598224,
+        "gap_log": 0.1631823967596439,
+        "train_rmse_log": 0.4695752880001785,
+        "fold_rmse_log": [
+          0.6312634039831334,
+          0.6188288344765206,
+          0.64746664868688,
+          0.6096409649884067,
+          0.6565885716641713
+        ],
+        "mae_eur": 1725113.720833372,
+        "band_mae_eur": [
+          276562.2519636322,
+          1103941.0808628865,
+          4263258.38477072,
+          11824534.853258565
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 20.0,
+        "model__reg_alpha": 0.5,
+        "model__n_estimators": 800,
+        "model__min_child_weight": 30,
+        "model__max_depth": 6,
+        "model__learning_rate": 0.02,
+        "model__colsample_bytree": 0.8
+      },
+      "cv": {
+        "rmse_log": 0.6327838136501301,
+        "gap_log": 0.1494129105339106,
+        "train_rmse_log": 0.48337090311621955,
+        "fold_rmse_log": [
+          0.6305793997204059,
+          0.619292655162839,
+          0.648018267469672,
+          0.6107477692972425,
+          0.6552809766004916
+        ],
+        "mae_eur": 1750381.225242432,
+        "band_mae_eur": [
+          273193.96243615245,
+          1104333.1108220639,
+          4323854.758403725,
+          12155613.919273565
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.9,
+        "model__reg_lambda": 10.0,
+        "model__reg_alpha": 0.5,
+        "model__n_estimators": 800,
+        "model__min_child_weight": 50,
+        "model__max_depth": 5,
+        "model__learning_rate": 0.03,
+        "model__colsample_bytree": 0.7
+      },
+      "cv": {
+        "rmse_log": 0.632920626280552,
+        "gap_log": 0.1404698346380132,
+        "train_rmse_log": 0.4924507916425388,
+        "fold_rmse_log": [
+          0.6329085125738656,
+          0.6163606541050783,
+          0.6457312014233625,
+          0.6123540156703765,
+          0.6572487476300772
+        ],
+        "mae_eur": 1724886.7231228629,
+        "band_mae_eur": [
+          274755.0283365997,
+          1112361.6582865657,
+          4251805.374226604,
+          11818150.592919815
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 20.0,
+        "model__reg_alpha": 2.0,
+        "model__n_estimators": 1000,
+        "model__min_child_weight": 30,
+        "model__max_depth": 5,
+        "model__learning_rate": 0.02,
+        "model__colsample_bytree": 0.7
+      },
+      "cv": {
+        "rmse_log": 0.6343922821782297,
+        "gap_log": 0.1248336912031065,
+        "train_rmse_log": 0.5095585909751232,
+        "fold_rmse_log": [
+          0.631803413888838,
+          0.6230703053422536,
+          0.6473976306528818,
+          0.6115791558483394,
+          0.6581109051588361
+        ],
+        "mae_eur": 1752684.7957229984,
+        "band_mae_eur": [
+          273317.7151695721,
+          1107097.1510143678,
+          4335007.709058993,
+          12153034.30748172
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.9,
+        "model__reg_lambda": 20.0,
+        "model__reg_alpha": 2.0,
+        "model__n_estimators": 800,
+        "model__min_child_weight": 50,
+        "model__max_depth": 6,
+        "model__learning_rate": 0.02,
+        "model__colsample_bytree": 0.7
+      },
+      "cv": {
+        "rmse_log": 0.6345566126982085,
+        "gap_log": 0.13031667406954162,
+        "train_rmse_log": 0.5042399386286669,
+        "fold_rmse_log": [
+          0.6325432034788993,
+          0.6204336289619112,
+          0.6502144100477627,
+          0.613117425013331,
+          0.6564743959891387
+        ],
+        "mae_eur": 1767652.343338235,
+        "band_mae_eur": [
+          274530.2244845194,
+          1112248.2059923431,
+          4358653.271206073,
+          12323486.268491214
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve",
+        "Overall Euro MAE worsens by more than 1%"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 20.0,
+        "model__reg_alpha": 2.0,
+        "model__n_estimators": 800,
+        "model__min_child_weight": 50,
+        "model__max_depth": 5,
+        "model__learning_rate": 0.03,
+        "model__colsample_bytree": 0.7
+      },
+      "cv": {
+        "rmse_log": 0.6347286595514748,
+        "gap_log": 0.1307439920540454,
+        "train_rmse_log": 0.5039846674974294,
+        "fold_rmse_log": [
+          0.6339669726848765,
+          0.6223311474520736,
+          0.648886871636012,
+          0.6103640818423857,
+          0.6580942241420266
+        ],
+        "mae_eur": 1742219.020127478,
+        "band_mae_eur": [
+          275032.562401489,
+          1116692.1788776792,
+          4303770.250575801,
+          11974176.64180549
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 5.0,
+        "model__reg_alpha": 2.0,
+        "model__n_estimators": 600,
+        "model__min_child_weight": 30,
+        "model__max_depth": 6,
+        "model__learning_rate": 0.02,
+        "model__colsample_bytree": 0.7
+      },
+      "cv": {
+        "rmse_log": 0.6353457495708034,
+        "gap_log": 0.13732413005207839,
+        "train_rmse_log": 0.498021619518725,
+        "fold_rmse_log": [
+          0.6360056923300994,
+          0.6216816262310789,
+          0.6482145965790076,
+          0.6136539920377413,
+          0.6571728406760897
+        ],
+        "mae_eur": 1787819.5142316623,
+        "band_mae_eur": [
+          271686.7473426134,
+          1110525.7777297066,
+          4370084.939085084,
+          12691161.513172867
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve",
+        "Overall Euro MAE worsens by more than 1%"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 10.0,
+        "model__reg_alpha": 2.0,
+        "model__n_estimators": 600,
+        "model__min_child_weight": 20,
+        "model__max_depth": 6,
+        "model__learning_rate": 0.02,
+        "model__colsample_bytree": 0.8
+      },
+      "cv": {
+        "rmse_log": 0.6358670666131578,
+        "gap_log": 0.1417299439636267,
+        "train_rmse_log": 0.49413712264953114,
+        "fold_rmse_log": [
+          0.6361504419462141,
+          0.6221566576872534,
+          0.6505261205923025,
+          0.6137165879631759,
+          0.6567855248768435
+        ],
+        "mae_eur": 1786413.0107895476,
+        "band_mae_eur": [
+          272493.3329106148,
+          1107190.321893839,
+          4366675.138851865,
+          12685635.068591269
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve",
+        "Overall Euro MAE worsens by more than 1%"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.9,
+        "model__reg_lambda": 10.0,
+        "model__reg_alpha": 1.0,
+        "model__n_estimators": 600,
+        "model__min_child_weight": 50,
+        "model__max_depth": 5,
+        "model__learning_rate": 0.03,
+        "model__colsample_bytree": 0.7
+      },
+      "cv": {
+        "rmse_log": 0.636861399150966,
+        "gap_log": 0.11893301437545001,
+        "train_rmse_log": 0.517928384775516,
+        "fold_rmse_log": [
+          0.6362131244890901,
+          0.6200354746682042,
+          0.6492001749560669,
+          0.6180693649649863,
+          0.6607888566764825
+        ],
+        "mae_eur": 1755591.643813833,
+        "band_mae_eur": [
+          274934.9097173365,
+          1120661.4049311576,
+          4336736.333114087,
+          12111380.606944991
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 20.0,
+        "model__reg_alpha": 0.5,
+        "model__n_estimators": 600,
+        "model__min_child_weight": 50,
+        "model__max_depth": 5,
+        "model__learning_rate": 0.03,
+        "model__colsample_bytree": 0.8
+      },
+      "cv": {
+        "rmse_log": 0.6375697306440242,
+        "gap_log": 0.11213114211678821,
+        "train_rmse_log": 0.525438588527236,
+        "fold_rmse_log": [
+          0.6374804681099291,
+          0.6266273416296991,
+          0.6507716663542248,
+          0.6137783168020988,
+          0.659190860324169
+        ],
+        "mae_eur": 1754585.1297504925,
+        "band_mae_eur": [
+          275837.998681365,
+          1126296.2743205416,
+          4352295.001094362,
+          12015912.216993667
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 10.0,
+        "model__reg_alpha": 1.0,
+        "model__n_estimators": 800,
+        "model__min_child_weight": 50,
+        "model__max_depth": 5,
+        "model__learning_rate": 0.02,
+        "model__colsample_bytree": 0.8
+      },
+      "cv": {
+        "rmse_log": 0.6384907796254206,
+        "gap_log": 0.11066671551674168,
+        "train_rmse_log": 0.5278240641086789,
+        "fold_rmse_log": [
+          0.637325547966677,
+          0.6243317978389774,
+          0.652550392455172,
+          0.6170864545060551,
+          0.6611597053602214
+        ],
+        "mae_eur": 1760630.2411900542,
+        "band_mae_eur": [
+          275609.63648431585,
+          1116738.4222703422,
+          4368993.021216836,
+          12137949.22847533
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve",
+        "Overall Euro MAE worsens by more than 1%"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.8,
+        "model__reg_lambda": 10.0,
+        "model__reg_alpha": 2.0,
+        "model__n_estimators": 600,
+        "model__min_child_weight": 50,
+        "model__max_depth": 6,
+        "model__learning_rate": 0.02,
+        "model__colsample_bytree": 0.7
+      },
+      "cv": {
+        "rmse_log": 0.6386728909119547,
+        "gap_log": 0.11372723547316899,
+        "train_rmse_log": 0.5249456554387857,
+        "fold_rmse_log": [
+          0.6382732245364827,
+          0.6247385427367702,
+          0.6532013943874688,
+          0.6160582192608658,
+          0.6610930736381854
+        ],
+        "mae_eur": 1784161.310476307,
+        "band_mae_eur": [
+          273751.2652999825,
+          1113438.9031870589,
+          4382733.125355673,
+          12560099.728958655
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve",
+        "Overall Euro MAE worsens by more than 1%"
+      ]
+    },
+    {
+      "params": {
+        "model__subsample": 0.9,
+        "model__reg_lambda": 20.0,
+        "model__reg_alpha": 0.5,
+        "model__n_estimators": 800,
+        "model__min_child_weight": 50,
+        "model__max_depth": 5,
+        "model__learning_rate": 0.02,
+        "model__colsample_bytree": 0.8
+      },
+      "cv": {
+        "rmse_log": 0.6390659011794602,
+        "gap_log": 0.10627430326166898,
+        "train_rmse_log": 0.5327915979177912,
+        "fold_rmse_log": [
+          0.6368961112636138,
+          0.6241577994825791,
+          0.653841987843611,
+          0.6181139078272725,
+          0.6623196994802243
+        ],
+        "mae_eur": 1764918.513161294,
+        "band_mae_eur": [
+          275255.56415213697,
+          1120222.185132905,
+          4398153.973554683,
+          12126897.966186162
+        ]
+      },
+      "promote": false,
+      "reasons": [
+        "CV log RMSE improvement is below 0.001",
+        "Fewer than 4 of 5 validation folds improve",
+        "Overall Euro MAE worsens by more than 1%"
+      ]
+    }
+  ],
+  "uncertainty_calibration": {
+    "q_log": 1.0136825109449177,
+    "coverage": 0.9,
+    "n_calibration": 8125,
+    "method": "train_oof_absolute_log_residual",
+    "source": "train_oof_only",
+    "interpretation": "Empirical marginal OOF range; not guaranteed individual coverage. Tuning was not nested."
+  },
+  "screening_train_cv_only": {
+    "trials": 32,
+    "baseline_cv": {
+      "rmse_log": 0.6288881771616365,
+      "gap_log": 0.21149005907599405,
+      "train_rmse_log": 0.4173981180856424,
+      "fold_rmse_log": [
+        0.6295148462777035,
+        0.6138134278394443,
+        0.6429670106256488,
+        0.6087322953143252,
+        0.6494133057510606
+      ],
+      "mae_eur": 1739737.9564561783,
+      "band_mae_eur": [
+        271763.8786511973,
+        1091969.4634422548,
+        4224171.31261392,
+        12291293.531630773
+      ]
+    },
+    "candidates": [
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 0.5,
+          "model__n_estimators": 1000,
+          "model__min_child_weight": 20,
+          "model__max_depth": 5,
+          "model__learning_rate": 0.03,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.6280639637413735,
+          "gap_log": 0.19399989493339115,
+          "train_rmse_log": 0.4340640688079824,
+          "fold_rmse_log": [
+            0.6268901471770736,
+            0.6154621115406652,
+            0.6401230276903684,
+            0.6082407930546395,
+            0.6496037392441207
+          ],
+          "mae_eur": 1712141.3658686646,
+          "band_mae_eur": [
+            273550.4325883086,
+            1102216.4660795885,
+            4197130.47726976,
+            11791294.029376388
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 1.0,
+          "model__n_estimators": 1000,
+          "model__min_child_weight": 30,
+          "model__max_depth": 5,
+          "model__learning_rate": 0.05,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.6293857942297946,
+          "gap_log": 0.24939270781083311,
+          "train_rmse_log": 0.37999308641896146,
+          "fold_rmse_log": [
+            0.6264707696502109,
+            0.6155657078304951,
+            0.6415453643298573,
+            0.6072412496888256,
+            0.6561058796495833
+          ],
+          "mae_eur": 1695858.1122691429,
+          "band_mae_eur": [
+            277279.97044513596,
+            1107531.7924065357,
+            4179203.101328901,
+            11481330.330155926
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve",
+          "Validation/train RMSE gap improvement is below 0.01"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 2.0,
+          "model__n_estimators": 1000,
+          "model__min_child_weight": 20,
+          "model__max_depth": 5,
+          "model__learning_rate": 0.05,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.6301573019708593,
+          "gap_log": 0.26904559272526074,
+          "train_rmse_log": 0.36111170924559854,
+          "fold_rmse_log": [
+            0.631461146687322,
+            0.617744492785433,
+            0.6382811030571137,
+            0.6093968620054419,
+            0.6539029053189862
+          ],
+          "mae_eur": 1710529.5325663,
+          "band_mae_eur": [
+            277663.0754638255,
+            1115300.8270998055,
+            4158713.955044112,
+            11747880.67015118
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve",
+          "Validation/train RMSE gap improvement is below 0.01"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 1.0,
+          "model__n_estimators": 800,
+          "model__min_child_weight": 20,
+          "model__max_depth": 4,
+          "model__learning_rate": 0.05,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.6311325388243846,
+          "gap_log": 0.15773848894035436,
+          "train_rmse_log": 0.4733940498840302,
+          "fold_rmse_log": [
+            0.628237232252364,
+            0.6143977879649295,
+            0.6435159656136313,
+            0.6132389979359288,
+            0.6562727103550693
+          ],
+          "mae_eur": 1713874.6824773217,
+          "band_mae_eur": [
+            274598.996522477,
+            1105449.6943657838,
+            4197433.28823147,
+            11794347.403023211
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 2.0,
+          "model__n_estimators": 800,
+          "model__min_child_weight": 20,
+          "model__max_depth": 5,
+          "model__learning_rate": 0.05,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.6311789157894551,
+          "gap_log": 0.2305535986609477,
+          "train_rmse_log": 0.40062531712850735,
+          "fold_rmse_log": [
+            0.6300349268626035,
+            0.6169756679366541,
+            0.642755289207591,
+            0.6098645737559324,
+            0.6562641211844942
+          ],
+          "mae_eur": 1724553.945648398,
+          "band_mae_eur": [
+            276546.04439535557,
+            1113515.412921765,
+            4190027.826697777,
+            11941718.82911266
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve",
+          "Validation/train RMSE gap improvement is below 0.01"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 2.0,
+          "model__n_estimators": 450,
+          "model__min_child_weight": 20,
+          "model__max_depth": 5,
+          "model__learning_rate": 0.05,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.6313434620298319,
+          "gap_log": 0.1530342300335385,
+          "train_rmse_log": 0.47830923199629344,
+          "fold_rmse_log": [
+            0.6314309285787484,
+            0.6136077825316221,
+            0.6457871677010826,
+            0.6128529290096437,
+            0.653038502328063
+          ],
+          "mae_eur": 1741397.0506342154,
+          "band_mae_eur": [
+            273615.33752600267,
+            1108083.9336676223,
+            4288442.71295157,
+            12057378.38404073
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 0.5,
+          "model__n_estimators": 800,
+          "model__min_child_weight": 30,
+          "model__max_depth": 4,
+          "model__learning_rate": 0.05,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.631478090570987,
+          "gap_log": 0.15182953461464216,
+          "train_rmse_log": 0.47964855595634487,
+          "fold_rmse_log": [
+            0.6292721751292685,
+            0.6173199764613897,
+            0.643081238266845,
+            0.6109653325723392,
+            0.6567517304250925
+          ],
+          "mae_eur": 1722090.3433773601,
+          "band_mae_eur": [
+            274647.1222630664,
+            1108927.5340597467,
+            4180204.6334649413,
+            11964065.349203328
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 2.0,
+          "model__n_estimators": 800,
+          "model__min_child_weight": 20,
+          "model__max_depth": 4,
+          "model__learning_rate": 0.07,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.6329145871146457,
+          "gap_log": 0.19632820050691213,
+          "train_rmse_log": 0.4365863866077335,
+          "fold_rmse_log": [
+            0.6300653734069209,
+            0.6203080478306413,
+            0.641049096779041,
+            0.6148678152444713,
+            0.658282602312154
+          ],
+          "mae_eur": 1719698.7442676302,
+          "band_mae_eur": [
+            278467.5203699735,
+            1119503.0681832754,
+            4157165.049712888,
+            11885377.191873422
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 20.0,
+          "model__reg_alpha": 1.0,
+          "model__n_estimators": 600,
+          "model__min_child_weight": 20,
+          "model__max_depth": 4,
+          "model__learning_rate": 0.07,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.6330483652934593,
+          "gap_log": 0.15265228536023517,
+          "train_rmse_log": 0.48039607993322414,
+          "fold_rmse_log": [
+            0.6299377373022577,
+            0.6194061222369138,
+            0.6440663844126632,
+            0.6132465348381397,
+            0.6585850476773222
+          ],
+          "mae_eur": 1724377.9799901794,
+          "band_mae_eur": [
+            276508.591742213,
+            1115753.9543839712,
+            4262056.327313756,
+            11749465.422190297
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 2.0,
+          "model__n_estimators": 600,
+          "model__min_child_weight": 30,
+          "model__max_depth": 5,
+          "model__learning_rate": 0.05,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.6336620978866453,
+          "gap_log": 0.1798900952009943,
+          "train_rmse_log": 0.453772002685651,
+          "fold_rmse_log": [
+            0.6317322793920169,
+            0.6202071194635139,
+            0.6464792683870344,
+            0.6104926240087473,
+            0.6593991981819136
+          ],
+          "mae_eur": 1730873.8497242038,
+          "band_mae_eur": [
+            276015.2634946086,
+            1106990.7151675762,
+            4248050.554327237,
+            11953009.24894709
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 5.0,
+          "model__reg_alpha": 0.5,
+          "model__n_estimators": 600,
+          "model__min_child_weight": 30,
+          "model__max_depth": 4,
+          "model__learning_rate": 0.05,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.6342262761857042,
+          "gap_log": 0.13022520360883538,
+          "train_rmse_log": 0.5040010725768688,
+          "fold_rmse_log": [
+            0.6317445898843776,
+            0.6181244040928386,
+            0.6458602468788629,
+            0.6162844095665122,
+            0.659117730505929
+          ],
+          "mae_eur": 1739807.8811423276,
+          "band_mae_eur": [
+            274143.8726873927,
+            1122781.3019556063,
+            4219679.84227844,
+            12111970.616608659
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 5.0,
+          "model__reg_alpha": 0.5,
+          "model__n_estimators": 1000,
+          "model__min_child_weight": 30,
+          "model__max_depth": 4,
+          "model__learning_rate": 0.07,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.6344772962143141,
+          "gap_log": 0.2265244310055573,
+          "train_rmse_log": 0.40795286520875684,
+          "fold_rmse_log": [
+            0.6334987123542106,
+            0.6183254545665092,
+            0.6477122352231754,
+            0.6104618096640716,
+            0.662388269263604
+          ],
+          "mae_eur": 1715211.842420419,
+          "band_mae_eur": [
+            278849.3346445016,
+            1133772.8819886297,
+            4142074.0039084377,
+            11759848.491912495
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve",
+          "Validation/train RMSE gap improvement is below 0.01"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 20.0,
+          "model__reg_alpha": 2.0,
+          "model__n_estimators": 1000,
+          "model__min_child_weight": 50,
+          "model__max_depth": 5,
+          "model__learning_rate": 0.05,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.6345402206553992,
+          "gap_log": 0.21661252875236514,
+          "train_rmse_log": 0.417927691903034,
+          "fold_rmse_log": [
+            0.630349362887413,
+            0.6231155780236857,
+            0.6466791129770522,
+            0.6099768881327712,
+            0.662580161256074
+          ],
+          "mae_eur": 1696502.7090978364,
+          "band_mae_eur": [
+            279047.8547718079,
+            1121377.5673077966,
+            4171607.9253194313,
+            11419210.287569085
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve",
+          "Validation/train RMSE gap improvement is below 0.01"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 0.5,
+          "model__n_estimators": 450,
+          "model__min_child_weight": 50,
+          "model__max_depth": 5,
+          "model__learning_rate": 0.05,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.6347582043532018,
+          "gap_log": 0.13820304426007896,
+          "train_rmse_log": 0.4965551600931229,
+          "fold_rmse_log": [
+            0.6299505698285595,
+            0.6227547984580202,
+            0.6464321722036565,
+            0.6143830382260228,
+            0.6602704430497499
+          ],
+          "mae_eur": 1729543.8915756582,
+          "band_mae_eur": [
+            276348.0098439823,
+            1112151.5662705004,
+            4307782.526193451,
+            11750869.79098247
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 20.0,
+          "model__reg_alpha": 1.0,
+          "model__n_estimators": 600,
+          "model__min_child_weight": 30,
+          "model__max_depth": 5,
+          "model__learning_rate": 0.07,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.6348488489370514,
+          "gap_log": 0.2197919542771275,
+          "train_rmse_log": 0.4150568946599239,
+          "fold_rmse_log": [
+            0.6326055797751127,
+            0.6237465375471757,
+            0.6479955724638122,
+            0.6084579399459922,
+            0.6614386149531644
+          ],
+          "mae_eur": 1713335.8171309105,
+          "band_mae_eur": [
+            277230.88965381973,
+            1117169.41591946,
+            4261131.72635306,
+            11539859.88203705
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve",
+          "Validation/train RMSE gap improvement is below 0.01"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 0.5,
+          "model__n_estimators": 450,
+          "model__min_child_weight": 20,
+          "model__max_depth": 4,
+          "model__learning_rate": 0.07,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.6355253125639805,
+          "gap_log": 0.1342904460853015,
+          "train_rmse_log": 0.501234866478679,
+          "fold_rmse_log": [
+            0.6350120847220501,
+            0.6162040071324132,
+            0.6467185791700606,
+            0.6221736879229008,
+            0.6575182038724775
+          ],
+          "mae_eur": 1748472.963152395,
+          "band_mae_eur": [
+            276763.8356014766,
+            1119111.7638012466,
+            4275110.525207869,
+            12127746.452431558
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 5.0,
+          "model__reg_alpha": 1.0,
+          "model__n_estimators": 450,
+          "model__min_child_weight": 50,
+          "model__max_depth": 5,
+          "model__learning_rate": 0.05,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.6355263084520819,
+          "gap_log": 0.140996432843783,
+          "train_rmse_log": 0.4945298756082989,
+          "fold_rmse_log": [
+            0.6318860298529303,
+            0.6250422932922265,
+            0.6467515049336149,
+            0.6163868204212517,
+            0.6575648937603865
+          ],
+          "mae_eur": 1740463.8562866289,
+          "band_mae_eur": [
+            278168.1622681337,
+            1121725.9886446137,
+            4242608.999525537,
+            12037337.407840092
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 1.0,
+          "model__n_estimators": 1000,
+          "model__min_child_weight": 20,
+          "model__max_depth": 5,
+          "model__learning_rate": 0.07,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.6357215395323929,
+          "gap_log": 0.3355312162034618,
+          "train_rmse_log": 0.30019032332893103,
+          "fold_rmse_log": [
+            0.6369947554104347,
+            0.6213025844365073,
+            0.6461484731762739,
+            0.6160565778226679,
+            0.6581053068160803
+          ],
+          "mae_eur": 1699190.8956036002,
+          "band_mae_eur": [
+            283125.39286282094,
+            1122754.3427001915,
+            4187424.4081415534,
+            11384504.72254592
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve",
+          "Validation/train RMSE gap improvement is below 0.01"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 5.0,
+          "model__reg_alpha": 1.0,
+          "model__n_estimators": 800,
+          "model__min_child_weight": 30,
+          "model__max_depth": 4,
+          "model__learning_rate": 0.03,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.6357583399327467,
+          "gap_log": 0.10928550959707806,
+          "train_rmse_log": 0.5264728303356686,
+          "fold_rmse_log": [
+            0.6332065251419666,
+            0.6227871422700275,
+            0.6482277386179391,
+            0.6165417822960362,
+            0.6580285113377641
+          ],
+          "mae_eur": 1754898.3462976422,
+          "band_mae_eur": [
+            273037.2834454031,
+            1117691.8403813532,
+            4298069.998984638,
+            12227347.92808524
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 20.0,
+          "model__reg_alpha": 2.0,
+          "model__n_estimators": 600,
+          "model__min_child_weight": 20,
+          "model__max_depth": 5,
+          "model__learning_rate": 0.03,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.6361631882185514,
+          "gap_log": 0.1233682436185306,
+          "train_rmse_log": 0.5127949446000208,
+          "fold_rmse_log": [
+            0.6388060985579299,
+            0.6228635493947235,
+            0.6491958441188752,
+            0.6120498987339605,
+            0.6579005502872686
+          ],
+          "mae_eur": 1770550.2975179264,
+          "band_mae_eur": [
+            273628.42329416005,
+            1112369.5687633513,
+            4364276.884713689,
+            12368887.297414796
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve",
+          "Overall Euro MAE worsens by more than 1%"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 2.0,
+          "model__n_estimators": 1000,
+          "model__min_child_weight": 30,
+          "model__max_depth": 3,
+          "model__learning_rate": 0.07,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.6361916038418153,
+          "gap_log": 0.13057765713131475,
+          "train_rmse_log": 0.5056139467105005,
+          "fold_rmse_log": [
+            0.6334546328888185,
+            0.6216147520466561,
+            0.6490141988606891,
+            0.6172392468391749,
+            0.6596351885737377
+          ],
+          "mae_eur": 1725694.6020672387,
+          "band_mae_eur": [
+            276332.6137353243,
+            1123964.7521655054,
+            4233293.75243044,
+            11799885.972358385
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 20.0,
+          "model__reg_alpha": 1.0,
+          "model__n_estimators": 600,
+          "model__min_child_weight": 50,
+          "model__max_depth": 4,
+          "model__learning_rate": 0.07,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.6362062792169556,
+          "gap_log": 0.1360346006617883,
+          "train_rmse_log": 0.5001716785551673,
+          "fold_rmse_log": [
+            0.6325524201848292,
+            0.6224686882101006,
+            0.6500821328616461,
+            0.6125812426777006,
+            0.6633469121505017
+          ],
+          "mae_eur": 1724639.1144467648,
+          "band_mae_eur": [
+            277346.073322793,
+            1119332.5773320142,
+            4274062.622936009,
+            11697372.897544747
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 2.0,
+          "model__n_estimators": 450,
+          "model__min_child_weight": 50,
+          "model__max_depth": 5,
+          "model__learning_rate": 0.05,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.6370379498082915,
+          "gap_log": 0.1345516300730475,
+          "train_rmse_log": 0.502486319735244,
+          "fold_rmse_log": [
+            0.6353555314981995,
+            0.627500879683265,
+            0.6476973155639574,
+            0.6122083313011416,
+            0.6624276909948943
+          ],
+          "mae_eur": 1755083.0820151228,
+          "band_mae_eur": [
+            277869.70598698285,
+            1117856.9990456272,
+            4309731.725161172,
+            12158029.560524398
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 2.0,
+          "model__n_estimators": 1000,
+          "model__min_child_weight": 50,
+          "model__max_depth": 3,
+          "model__learning_rate": 0.05,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.6391092864335887,
+          "gap_log": 0.09626694858023799,
+          "train_rmse_log": 0.5428423378533507,
+          "fold_rmse_log": [
+            0.635773568970173,
+            0.627318138610394,
+            0.651662575739194,
+            0.6206191043699942,
+            0.6601730444781887
+          ],
+          "mae_eur": 1756943.778373508,
+          "band_mae_eur": [
+            277899.61582696723,
+            1125530.2792711144,
+            4308480.000687273,
+            12151700.310272535
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 5.0,
+          "model__reg_alpha": 1.0,
+          "model__n_estimators": 1000,
+          "model__min_child_weight": 50,
+          "model__max_depth": 3,
+          "model__learning_rate": 0.07,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.6391938355495649,
+          "gap_log": 0.13052534882528133,
+          "train_rmse_log": 0.5086684867242836,
+          "fold_rmse_log": [
+            0.6313955976297728,
+            0.62825330512399,
+            0.6524480867466861,
+            0.6203047862421115,
+            0.6635674020052643
+          ],
+          "mae_eur": 1736044.5906587606,
+          "band_mae_eur": [
+            277288.8168451852,
+            1132912.6527867478,
+            4246930.071729686,
+            11893587.428596137
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 2.0,
+          "model__n_estimators": 450,
+          "model__min_child_weight": 20,
+          "model__max_depth": 5,
+          "model__learning_rate": 0.03,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.6396363278696876,
+          "gap_log": 0.11437033059175394,
+          "train_rmse_log": 0.5252659972779337,
+          "fold_rmse_log": [
+            0.6369447034592117,
+            0.6274904061727717,
+            0.6522740992146088,
+            0.6216358224833346,
+            0.6598366080185116
+          ],
+          "mae_eur": 1797378.0223053847,
+          "band_mae_eur": [
+            273371.1956906752,
+            1118734.9300190734,
+            4432876.862310808,
+            12647465.480707942
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve",
+          "Overall Euro MAE worsens by more than 1%"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 5.0,
+          "model__reg_alpha": 1.0,
+          "model__n_estimators": 800,
+          "model__min_child_weight": 50,
+          "model__max_depth": 3,
+          "model__learning_rate": 0.07,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.6398263680509771,
+          "gap_log": 0.11135389479630542,
+          "train_rmse_log": 0.5284724732546717,
+          "fold_rmse_log": [
+            0.6371406790459148,
+            0.6282827733904952,
+            0.6511620926462058,
+            0.6186374918431609,
+            0.663908803329109
+          ],
+          "mae_eur": 1749011.9047615356,
+          "band_mae_eur": [
+            278801.1089275162,
+            1133254.9281678046,
+            4301907.897317241,
+            11975149.126980623
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 5.0,
+          "model__reg_alpha": 2.0,
+          "model__n_estimators": 800,
+          "model__min_child_weight": 30,
+          "model__max_depth": 3,
+          "model__learning_rate": 0.05,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.6413772031101905,
+          "gap_log": 0.08989071225322753,
+          "train_rmse_log": 0.551486490856963,
+          "fold_rmse_log": [
+            0.6413153871382148,
+            0.6276709911840775,
+            0.6531608085943561,
+            0.622117389866871,
+            0.662621438767433
+          ],
+          "mae_eur": 1784947.1489477765,
+          "band_mae_eur": [
+            275390.7690147717,
+            1126227.0953261966,
+            4394327.608100472,
+            12460329.225332027
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve",
+          "Overall Euro MAE worsens by more than 1%"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 0.5,
+          "model__n_estimators": 600,
+          "model__min_child_weight": 50,
+          "model__max_depth": 4,
+          "model__learning_rate": 0.03,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.6439676948725175,
+          "gap_log": 0.08470213948343908,
+          "train_rmse_log": 0.5592655553890784,
+          "fold_rmse_log": [
+            0.6433646337806472,
+            0.63023251631989,
+            0.6562188518918118,
+            0.6262722159603527,
+            0.6637502564098855
+          ],
+          "mae_eur": 1779016.4986750581,
+          "band_mae_eur": [
+            276175.7002699053,
+            1131053.6754083699,
+            4419050.777711304,
+            12259731.438253567
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve",
+          "Overall Euro MAE worsens by more than 1%"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 20.0,
+          "model__reg_alpha": 0.5,
+          "model__n_estimators": 1000,
+          "model__min_child_weight": 30,
+          "model__max_depth": 3,
+          "model__learning_rate": 0.03,
+          "model__colsample_bytree": 0.7
+        },
+        "cv": {
+          "rmse_log": 0.645686800690476,
+          "gap_log": 0.06932084097991664,
+          "train_rmse_log": 0.5763659597105594,
+          "fold_rmse_log": [
+            0.6460303965130827,
+            0.6320338425415747,
+            0.6601928791066717,
+            0.6253031416762517,
+            0.664873743614799
+          ],
+          "mae_eur": 1794882.8975970482,
+          "band_mae_eur": [
+            275330.2528666457,
+            1130984.8726562497,
+            4450067.9942457415,
+            12475350.44838152
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve",
+          "Overall Euro MAE worsens by more than 1%",
+          "A price-band Euro MAE worsens by more than 5%"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 10.0,
+          "model__reg_alpha": 1.0,
+          "model__n_estimators": 450,
+          "model__min_child_weight": 20,
+          "model__max_depth": 4,
+          "model__learning_rate": 0.03,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.6496832772253713,
+          "gap_log": 0.0794109295290224,
+          "train_rmse_log": 0.5702723476963489,
+          "fold_rmse_log": [
+            0.6483112358986546,
+            0.6375017894234112,
+            0.6637353954220121,
+            0.6309109041137085,
+            0.66795706126907
+          ],
+          "mae_eur": 1834023.2023972166,
+          "band_mae_eur": [
+            276026.47110410215,
+            1135106.3707364735,
+            4550013.8962140335,
+            12901145.077617288
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve",
+          "Overall Euro MAE worsens by more than 1%",
+          "A price-band Euro MAE worsens by more than 5%"
+        ]
+      },
+      {
+        "params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 20.0,
+          "model__reg_alpha": 1.0,
+          "model__n_estimators": 800,
+          "model__min_child_weight": 50,
+          "model__max_depth": 3,
+          "model__learning_rate": 0.03,
+          "model__colsample_bytree": 0.8
+        },
+        "cv": {
+          "rmse_log": 0.6527956854651977,
+          "gap_log": 0.05881671689181678,
+          "train_rmse_log": 0.593978968573381,
+          "fold_rmse_log": [
+            0.6541086030797034,
+            0.6401509014209271,
+            0.6691770303875328,
+            0.6314937962768765,
+            0.6690480961609486
+          ],
+          "mae_eur": 1823657.9106097864,
+          "band_mae_eur": [
+            275542.71931717393,
+            1151749.9515716885,
+            4545822.380396611,
+            12638202.338913511
+          ]
+        },
+        "promote": false,
+        "reasons": [
+          "CV log RMSE improvement is below 0.001",
+          "Fewer than 4 of 5 validation folds improve",
+          "Overall Euro MAE worsens by more than 1%",
+          "A price-band Euro MAE worsens by more than 5%"
+        ]
+      }
+    ],
+    "dataset_sha256": "8d7f7b4995e439c4fd5c418a1c7f4d4440d75085fef7105f62458a141fe04e5d"
+  },
+  "limitations": [
+    "Candidate gate and hyperparameters use the same train CV: not nested CV.",
+    "Holdout already inspected in earlier diagnostics; it is not a newly collected external dataset.",
+    "Global empirical calibration does not guarantee conditional coverage for individual players or price groups."
+  ],
+  "dataset_sha256": "8d7f7b4995e439c4fd5c418a1c7f4d4440d75085fef7105f62458a141fe04e5d",
+  "artifact_sha256": {
+    "best_model.joblib": "d3f392db795887ad6e171afa506ee484a38dc976ffb7faa0ba0f08cbb4f025f2",
+    "all_models.joblib": "c0e3658436f6c5105940e26b121c0842af6778a54650c31a62308cefe9b182f0",
+    "preprocessor.joblib": "b1b8b40046bedc8ef0a79d2fc3e0c6016f5e756706296390c525ecc17a63a024",
+    "scouting_models.joblib": "d7d75708548ed91296ee6f00bcb0b879e6483082866015a18798e1f4346f40dd"
+  },
+  "trained_at_utc": "2026-12-02T12:39:37.772526+00:00"
+}

@@ -1,3 +1,5 @@
+import { UncertaintySummary } from '@/components/UncertaintySummary'
+import { formatLeague } from '@/lib/leagues'
 import { useState } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
@@ -166,7 +168,7 @@ function buildDefaultFeatures(metadata: MetadataResponse): PlayerFeatures {
     position: metadata.categorical_options.position?.[0] ?? 'Midfield',
     foot: metadata.categorical_options.foot?.[0] ?? 'right',
     league_group:
-      metadata.categorical_options.league_group?.[0] ?? 'Top-5 League',
+      metadata.categorical_options.league_group?.[0] ?? 'Other',
   }
 }
 
@@ -391,7 +393,7 @@ function SimulatorForm({
                 htmlFor="sim-league_group"
                 className="block text-[11px] font-medium text-neutral-600"
               >
-                League Group
+                Liga
               </label>
               <select
                 id="sim-league_group"
@@ -406,7 +408,7 @@ function SimulatorForm({
               >
                 {leagues.map((opt) => (
                   <option key={opt} value={opt}>
-                    {opt}
+                    {formatLeague(opt)}
                   </option>
                 ))}
               </select>
@@ -430,7 +432,7 @@ function SimulatorForm({
               <input
                 id="sim-actual-eur"
                 type="number"
-                min={0}
+                min={0.01}
                 step="any"
                 value={actualMarketValueInput}
                 placeholder="Leave blank to skip gap check"
@@ -559,6 +561,7 @@ function SimulatorForm({
               />
             </div>
 
+            <UncertaintySummary interval={mutation.data.prediction_interval} outside={mutation.data.valuation?.outside_prediction_interval} />
             <ShapChart shap={mutation.data.shap} maxItems={10} />
           </div>
         )}

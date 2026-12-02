@@ -10,7 +10,18 @@ import type {
   PlayersListResponse,
   PredictRequest,
   PredictResponse,
+  PlayerSuggestion,
 } from '@/lib/types'
+
+export function playerSuggestionsQueryOptions(search: string) {
+  return queryOptions({
+    queryKey: ['player-suggestions', search],
+    queryFn: ({ signal }) => apiFetch<{ items: PlayerSuggestion[] }>('/players/suggestions', { params: { search, limit: 8 }, signal }),
+    enabled: search.trim().length >= 2,
+    staleTime: 60_000,
+    retry: false,
+  })
+}
 
 export function healthQueryOptions() {
   return queryOptions({

@@ -1,32 +1,19 @@
-# React + TypeScript + Vite
+# Scouting Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + TypeScript, TanStack Router/Query, Vite dan Tailwind.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```powershell
+npm ci
+npm run dev
+npm run build
+npm run lint
+npm run test:e2e
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Scout Radar menyediakan filter, pencarian toleran aksen/typo dan saran dengan keyboard. Inspector menampilkan model scoring dan SHAP yang sesuai. Simulator memakai model utama. Model Lab membaca metrik dan batas interpretasi dari backend.
+
+Default API `/api` diproxy ke localhost:8000 saat development. Pada deployment, set `VITE_API_BASE_URL` sebelum build atau pasang reverse proxy. Gunakan fallback index.html untuk route aplikasi. Backend harus mengizinkan origin frontend melalui CORS_ORIGINS.
+
+Browser tests memakai Edge dan port 5179/8011; konfigurasi: playwright.config.ts. Artefak test diabaikan Git.
+
+Inspector dan simulator menampilkan rentang empiris OOF serta batas interpretasinya. Radar memberi penanda di dalam/luar rentang; Model Lab membandingkan CV/gap baseline dan kandidat. Label valuasi±10% tetap aturan bisnis, bukan probabilitas.

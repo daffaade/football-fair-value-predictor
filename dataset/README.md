@@ -1,22 +1,11 @@
-# Folder `dataset/` — Sumber & Panduan Dataset
+# Dataset
 
-Folder ini digunakan untuk menyimpan dataset mentah Transfermarkt dan hasil data bersihnya.
+Data mentah: Kaggle Football Data from Transfermarkt (David Cariboo). Simpan CSV di `dataset/archive/` atau tentukan `--raw-dir` pada CLI. Jangan commit CSV mentah.
 
-## Kenapa File CSV Mentah Tidak Ada di GitHub?
+Lima input: players.csv, appearances.csv, clubs.csv, competitions.csv, player_valuations.csv.
 
-File CSV mentah dari Kaggle berukuran sangat besar (total ~900 MB, dengan `game_lineups.csv` mencapai **396.71 MB**, `appearances.csv` **189.21 MB**, dan `game_events.csv` **170.80 MB**), sehingga melebihi batas ukuran file maksimum GitHub (**100 MB per file**). Karena itu, seluruh file `dataset/*.csv` dikecualikan melalui `.gitignore`.
+`processed/players_clean.csv` diekspor oleh pipeline bersama model yang cocok. Berisi identitas, 23 fitur, target log/Euro, tanggal valuasi, foto opsional, sumber prediksi dan nilai scouting. Jumlah aktual tersedia pada models/training_report.json; jangan mengandalkan angka dari training lama.
 
-## Data yang Sudah Tersedia di Repo
+Fitur numerik kosong diisi menggunakan statistik bagian train milik model scoring pemain tersebut. Nilai rasio asli tetap disimpan; clipping persentil dilakukan di dalam pipeline model masing-masing. Jangan mengubah CSV tanpa mengekspor ulang paket model: checksum diperiksa backend.
 
-- [processed/players_clean.csv](processed/players_clean.csv) (**10.281 pemain**, 25 kolom, bebas *missing values*) sudah tersedia langsung di repository ini dan siap dipakai untuk melatih ulang model atau membangun **Scouting Dashboard**.
-
-## Cara Mengunduh Dataset Mentah (Jika Ingin Menjalankan Notebook dari Awal)
-
-1. Unduh dataset dari Kaggle: **[Football Data from Transfermarkt (David Cariboo)](https://www.kaggle.com/datasets/davidcariboo/player-scores)**.
-2. Ekstrak dan letakkan minimal 5 file berikut ke dalam folder `dataset/`:
-   - `players.csv`
-   - `appearances.csv`
-   - `clubs.csv`
-   - `competitions.csv`
-   - `player_valuations.csv`
-3. Jalankan seluruh cell pada [../notebooks/fair_value_pipeline.ipynb](../notebooks/fair_value_pipeline.ipynb) dari awal hingga akhir.
+Nama klub dan liga adalah keadaan yang tercatat pada tanggal valuasi, bukan klub pemain terbaru. Kolom current_club_name dipertahankan untuk kompatibilitas API.

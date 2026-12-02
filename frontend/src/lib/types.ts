@@ -50,6 +50,7 @@ export interface ModelPrediction {
 }
 
 export interface ValuationResult {
+  outside_prediction_interval: boolean | null
   actual_market_value_eur: number
   diff_eur: number
   diff_pct: number
@@ -69,6 +70,8 @@ export interface ShapExplanation {
 }
 
 export interface PredictResponse {
+  prediction_interval: PredictionInterval | null
+  prediction_source: string
   best_model_name: string
   predicted_value_eur: number
   predicted_log_value: number
@@ -78,6 +81,9 @@ export interface PredictResponse {
 }
 
 export interface PlayerRecord extends PlayerFeatures {
+  outside_prediction_interval: boolean | null
+  valuation_date: string | null
+  prediction_source: string
   player_id: number
   name: string
   current_club_name: string
@@ -141,6 +147,20 @@ export interface EvaluationMetricRow {
 }
 
 export interface MetadataResponse {
+  uncertainty_calibration: { coverage: number; q_log: number; n_calibration: number; interpretation: string } | null
+  regularization_summary: {
+    promoted: boolean
+    trials: number
+    total_trials?: number
+    baseline_cv: { rmse_log: number; gap_log: number }
+    selected_cv: { rmse_log: number; gap_log: number }
+    holdout_empirical_coverage: number
+  } | null
+  cv_rmse_log: Record<string, number>
+  selection_metric: string
+  limitations: string[]
+  train_players: number | null
+  test_players: number | null
   best_model_name: string
   numeric_features: string[]
   categorical_features: string[]
@@ -149,4 +169,20 @@ export interface MetadataResponse {
   feature_ranges: Record<string, FeatureRange>
   evaluation_metrics: EvaluationMetricRow[]
   best_params: Record<string, Record<string, unknown>>
+}
+
+export interface PlayerSuggestion {
+  player_id: number
+  name: string
+  current_club_name: string
+  position: string
+  league_group: string
+}
+
+export interface PredictionInterval {
+  lower_eur: number
+  upper_eur: number
+  coverage: number
+  n_calibration: number
+  method: string
 }

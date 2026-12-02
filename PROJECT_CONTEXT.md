@@ -89,3 +89,19 @@ Prototype akhir berupa aplikasi web interaktif (**Scouting Dashboard**, misal me
    * **Link:** https://www.researchgate.net/publication/358871715_Predict_the_Value_of_Football_Players_Using_FIFA_Video_Game_Data_and_Machine_Learning_Techniques
 4. **Lubis, et al.**
    * **Peran:** Penguat argumen di bab Metodologi bahwa penilaian *scouting* sepak bola harus bersifat multidimensi (fisik, teknik, peran posisi, dan disiplin).
+
+## 8. Implementasi setelah audit (2 Desember 2026)
+
+Ketentuan implementasi berikut memperjelas bagian konseptual di atas:
+- Target dan tanggal acuan berasal dari baris valuasi terbaru yang sama. Seluruh penampilan karier/recent dibatasi sampai tanggal tersebut.
+- Median imputasi dan persentil 99 dipelajari hanya dari bagian train masing-masing pipeline/CV fold.
+- Model terbaik ditentukan dari 5-fold train CV RMSE log, bukan ranking skor holdout. XGBoost merupakan hipotesis, bukan pemenang yang dipaksakan.
+- Radar pemain train menggunakan model OOF yang mengecualikan pemain dari fitting; pemain holdout memakai model train utama. SHAP dan komparasi memakai bundle yang sama. Tuning OOF tidak nested.
+- Identitas klub dan liga memakai baris valuasi bertanggal; statistik klub/kontrak/caps masih snapshot terkini; jangan mengklaim seluruh data bebas temporal leakage.
+- Undervalued adalah sinyal model relatif terhadap Transfermarkt, bukan nilai ekonomi objektif yang telah dibuktikan.
+- Default margin status adalah ±10%. Harga aktual nol ditolak; harga kosong tidak diklasifikasikan.
+- Dataset mentah lokal berada di dataset/archive. Hasil dan jumlah terbaru tersedia di models/training_report.json.
+- Pencarian mendukung normalisasi aksen, typo ringan dan saran nama; nama liga ditampilkan sebagai label tanpa mengganti kode fitur.
+
+## 9. Regularisasi dan ketidakpastian
+Penggantian XGBoost wajib melalui kriteria train CV pada README; gap kecil saja tidak cukup. Interval diturunkan dari galat absolut log OOF train pada target cakupan empiris90%, tidak menggunakan holdout untuk kalibrasi. Jangan menyebut interval ini confidence individual atau jaminan nilai investasi. Hasil aktif dan batas cakupan tersedia pada metadata/report yang memiliki checksum generasi yang sama.

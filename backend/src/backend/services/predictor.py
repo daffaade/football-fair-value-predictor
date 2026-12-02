@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
+import hashlib
+from functools import lru_cache
 
 import joblib
 import numpy as np
@@ -18,7 +20,12 @@ from backend.schemas import (
     ShapExplanation,
     ValuationResult,
     ValuationStatus,
+    PlayerPredictResponse,
+    PlayerSuggestion,
+    PlayerSuggestionsResponse,
 )
+from backend.services.search import normalize_search, match_score
+from backend.uncertainty import prediction_interval
 
 
 def _log_to_eur(pred_log: float) -> float:
@@ -74,6 +81,10 @@ class FairValueService:
         self.players_by_id: dict[int, dict[str, Any]] = {}
         self.shap_explainer: shap.TreeExplainer | None = None
         self.loaded: bool = False
+        self.scouting_models: dict[str, dict[str, Any]] = {}
+        self.explainers: dict[str, Any] = {}
+        self.search_names: list[str] = []
+        self.search_clubs: list[str] = []
 
     def load(
         self,
@@ -82,10 +93,18 @@ class FairValueService:
         raw_players_path: Path | None = None,
     ) -> None:
         """Load serialized models, metadata, preprocessor, dataset, and initialize SHAP explainer."""
+        self.metadata = joblib.load(models_dir / "model_metadata.joblib")
+        for name, checksum in self.metadata.get('artifact_sha256', {}).items():
+            if hashlib.sha256((models_dir / name).read_bytes()).hexdigest() != checksum:
+                raise ValueError(f'Model artifact checksum mismatch: {name}; restore the complete artifact set.')
         self.best_model = joblib.load(models_dir / "best_model.joblib")
         self.all_models = joblib.load(models_dir / "all_models.joblib")
         self.preprocessor = joblib.load(models_dir / "preprocessor.joblib")
-        self.metadata = joblib.load(models_dir / "model_metadata.joblib")
+        expected_hash = self.metadata.get('dataset_sha256')
+        if expected_hash and hashlib.sha256(data_path.read_bytes()).hexdigest() != expected_hash:
+            raise ValueError('Dataset does not match trained artifacts; restore a matching artifact set or retrain.')
+        if (models_dir / 'scouting_models.joblib').exists():
+            self.scouting_models = joblib.load(models_dir / 'scouting_models.joblib')
 
         self.feature_cols = list(self.metadata["feature_cols"])
         self.numeric_features = list(self.metadata["numeric_features"])
@@ -116,6 +135,10 @@ class FairValueService:
             self.best_model.predict(df[self.feature_cols]), dtype=float
         )
         predicted_values = np.expm1(np.clip(pred_logs, 0.0, 20.0))
+        if 'scouting_value_eur' in df.columns:
+            predicted_values = df['scouting_value_eur'].to_numpy(dtype=float)
+            if not set(df['prediction_source']).issubset(self.scouting_models):
+                raise ValueError('Missing scouting fold models; retrain or restore the complete artifact set.')
         actual_values = df["market_value_in_eur"].to_numpy(dtype=float)
         diff_eur = predicted_values - actual_values
         with np.errstate(divide="ignore", invalid="ignore"):
@@ -127,6 +150,9 @@ class FairValueService:
         df["diff_eur"] = diff_eur
         df["diff_pct"] = diff_pct
         self.players_df = df
+        self.search_names = [normalize_search(str(value)) for value in df['name']]
+        self.search_clubs = [normalize_search(str(value)) for value in df['current_club_name']]
+        self._search_scores.cache_clear()
 
         self.categorical_options = {
             col: sorted(df[col].dropna().astype(str).unique().tolist())
@@ -147,8 +173,7 @@ class FairValueService:
             for row in records
         }
 
-        estimator = self.best_model.named_steps["model"]
-        self.shap_explainer = shap.TreeExplainer(estimator)
+        self.shap_explainer = self._make_explainer(self.best_model)
         self.loaded = True
 
     def _normalize_player_dict(
@@ -169,7 +194,13 @@ class FairValueService:
             "diff_pct": diff_pct,
             "valuation_status": _classify_status(diff_eur, diff_pct, fair_margin_pct),
             "image_url": _normalize_image_url(row.get("image_url")),
+            'prediction_source': str(row.get('prediction_source', 'legacy_train_model')),
+            'valuation_date': str(row['latest_valuation_date']) if pd.notna(row.get('latest_valuation_date')) else None,
         }
+        interval = prediction_interval(np.log1p(predicted_value_eur), self.metadata.get('uncertainty_calibration'))
+        normalized['outside_prediction_interval'] = (
+            float(row['market_value_in_eur']) < interval['lower_eur'] or float(row['market_value_in_eur']) > interval['upper_eur']
+        ) if interval is not None else None
         for col in self.numeric_features:
             if col == "is_top5_league":
                 normalized[col] = int(row[col])
@@ -185,6 +216,8 @@ class FairValueService:
         actual_market_value_eur: float,
         fair_margin_pct: float,
     ) -> ValuationResult:
+        if actual_market_value_eur < 0.01 or not np.isfinite(actual_market_value_eur):
+            raise ValueError('Actual market value must be finite and at least EUR 0.01')
         diff_eur = float(predicted_value_eur - actual_market_value_eur)
         diff_pct = (
             float(diff_eur / actual_market_value_eur * 100.0)
@@ -201,22 +234,34 @@ class FairValueService:
             fair_margin_pct=float(fair_margin_pct),
         )
 
+    def _make_explainer(self, pipe):
+        estimator = pipe.named_steps['model']
+        if hasattr(estimator, 'coef_'):
+            background = pipe.named_steps['preprocessor'].transform(self.players_df[self.feature_cols].iloc[:128])
+            return shap.LinearExplainer(estimator, background)
+        return shap.TreeExplainer(estimator)
+
     def _compute_shap(
-        self, X_df: pd.DataFrame, features: dict[str, Any]
+        self, X_df: pd.DataFrame, features: dict[str, Any], pipe=None, source='manual_train_model'
     ) -> ShapExplanation:
         if self.shap_explainer is None:
             raise RuntimeError("SHAP explainer is not initialized")
 
-        X_transformed = self.preprocessor.transform(X_df)
-        raw_shap = np.asarray(self.shap_explainer.shap_values(X_transformed)).reshape(-1)
-        base_value = float(np.ravel(self.shap_explainer.expected_value)[0])
+        pipe = self.best_model if pipe is None else pipe
+        preprocessor = pipe.named_steps['preprocessor']
+        if source not in self.explainers:
+            self.explainers[source] = self._make_explainer(pipe)
+        explainer = self.explainers[source]
+        X_transformed = preprocessor.transform(X_df)
+        raw_shap = np.asarray(explainer.shap_values(X_transformed)).reshape(-1)
+        base_value = float(np.ravel(explainer.expected_value)[0])
 
         aggregated: dict[str, float] = {col: 0.0 for col in self.feature_cols}
         cat_prefixes = {
             cat_col: f"cat__{cat_col}_" for cat_col in self.categorical_features
         }
 
-        for feat_name, shap_val in zip(self.transformed_feature_names, raw_shap):
+        for feat_name, shap_val in zip(preprocessor.get_feature_names_out(), raw_shap):
             val_float = float(shap_val)
             if feat_name.startswith("num__"):
                 orig_col = feat_name[len("num__") :]
@@ -254,15 +299,19 @@ class FairValueService:
         actual_market_value_eur: float | None = None,
         fair_margin_pct: float = 10.0,
         include_shap: bool = True,
+        models: dict[str, Any] | None = None,
+        prediction_source: str = 'manual_train_model',
     ) -> PredictResponse:
         """Run inference across best_model and all_models, with optional valuation & SHAP."""
         X_df = pd.DataFrame([features])[self.feature_cols]
 
-        best_pred_log = float(self.best_model.predict(X_df)[0])
+        models = self.all_models if models is None else models
+        best_pipe = models[str(self.metadata['best_model_name'])]
+        best_pred_log = float(best_pipe.predict(X_df)[0])
         best_pred_eur = _log_to_eur(best_pred_log)
 
         comparisons: list[ModelPrediction] = []
-        for model_name, pipe in self.all_models.items():
+        for model_name, pipe in models.items():
             pred_log = float(pipe.predict(X_df)[0])
             comparisons.append(
                 ModelPrediction(
@@ -281,12 +330,18 @@ class FairValueService:
             if actual_market_value_eur is not None
             else None
         )
+        interval = prediction_interval(best_pred_log, self.metadata.get('uncertainty_calibration'))
+        if valuation is not None and interval is not None:
+            valuation.outside_prediction_interval = (
+                actual_market_value_eur < interval['lower_eur'] or actual_market_value_eur > interval['upper_eur'])
 
         shap_explanation = (
-            self._compute_shap(X_df, features) if include_shap else None
+            self._compute_shap(X_df, features, best_pipe, prediction_source) if include_shap else None
         )
 
         return PredictResponse(
+            prediction_interval=interval,
+            prediction_source=prediction_source,
             best_model_name=str(self.metadata["best_model_name"]),
             predicted_value_eur=best_pred_eur,
             predicted_log_value=best_pred_log,
@@ -316,11 +371,7 @@ class FairValueService:
         if search:
             q = search.strip()
             if q:
-                mask = df["name"].str.contains(
-                    q, case=False, na=False, regex=False
-                ) | df["current_club_name"].str.contains(
-                    q, case=False, na=False, regex=False
-                )
+                mask = self._search_scores(q) > 0
                 df = df[mask]
 
         if position:
@@ -382,6 +433,29 @@ class FairValueService:
         )
         return PlayerRecord(**{**row, "valuation_status": status})
 
+    @lru_cache(maxsize=128)
+    def _search_scores(self, query: str) -> np.ndarray:
+        query = normalize_search(query)
+        return np.array([max(match_score(query, name), match_score(query, club))
+            for name, club in zip(self.search_names, self.search_clubs)])
+
+    def suggest_players(self, search: str, limit: int = 8) -> PlayerSuggestionsResponse:
+        if len(normalize_search(search)) < 2:
+            return PlayerSuggestionsResponse(items=[])
+        scores = self._search_scores(search)
+        order = sorted(np.flatnonzero(scores > 0), key=lambda i: (-scores[i], -float(self.players_df.iloc[i]['market_value_in_eur']), self.search_names[i]))[:limit]
+        return PlayerSuggestionsResponse(items=[PlayerSuggestion(**self.players_df.iloc[i].to_dict()) for i in order])
+
+    def predict_player(self, player_id: int, fair_margin_pct: float = 10, include_shap: bool = True) -> PlayerPredictResponse | None:
+        player = self.get_player(player_id, fair_margin_pct)
+        if player is None:
+            return None
+        source = player.prediction_source
+        prediction = self.predict(player.model_dump(include=set(self.feature_cols)),
+            player.market_value_in_eur, fair_margin_pct, include_shap,
+            models=self.scouting_models.get(source, self.all_models), prediction_source=source)
+        return PlayerPredictResponse(player=player, prediction=prediction)
+
     def get_player_image(self, player_id: int) -> PlayerImageResponse | None:
         """Fetch a player's image URL by player_id."""
         row = self.players_by_id.get(int(player_id))
@@ -403,4 +477,11 @@ class FairValueService:
             "feature_ranges": self.feature_ranges,
             "evaluation_metrics": self.metadata["evaluation_metrics"],
             "best_params": self.metadata["best_params"],
+            'cv_rmse_log': self.metadata.get('cv_rmse_log', {}),
+            'selection_metric': self.metadata.get('selection_metric', 'legacy evaluation'),
+            'limitations': self.metadata.get('limitations', []),
+            'train_players': self.metadata.get('train_players'),
+            'test_players': self.metadata.get('test_players'),
+            'uncertainty_calibration': self.metadata.get('uncertainty_calibration'),
+            'regularization_summary': self.metadata.get('regularization_summary'),
         }

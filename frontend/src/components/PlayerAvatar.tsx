@@ -27,8 +27,10 @@ export function PlayerAvatar({ src, name, className }: PlayerAvatarProps) {
         alt={name}
         referrerPolicy="no-referrer"
         loading="lazy"
+        width={80}
+        height={96}
         onError={() => setFailedSrc(src)}
-        className={`shrink-0 rounded border border-neutral-300 bg-neutral-100 object-contain ${className ?? 'h-24 w-auto'}`}
+        className={`shrink-0 rounded border border-neutral-300 bg-neutral-100 object-contain ${className ?? 'h-24 w-20'}`}
       />
     )
   }

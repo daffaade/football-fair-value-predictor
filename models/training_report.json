@@ -1,0 +1,230 @@
+{
+  "best_model_name": "XGBoost",
+  "numeric_features": [
+    "age",
+    "height_in_cm",
+    "contract_months_left",
+    "total_minutes",
+    "minutes_per_match",
+    "goals_per_90",
+    "assists_per_90",
+    "yellow_cards_per_90",
+    "red_cards_per_90",
+    "international_caps",
+    "cl_appearances",
+    "el_appearances",
+    "is_top5_league",
+    "club_national_team_players",
+    "club_stadium_seats",
+    "club_foreigners_pct",
+    "recent_minutes",
+    "recent_goals_per_90",
+    "recent_assists_per_90",
+    "recent_cl_appearances"
+  ],
+  "categorical_features": [
+    "position",
+    "foot",
+    "league_group"
+  ],
+  "feature_cols": [
+    "age",
+    "height_in_cm",
+    "contract_months_left",
+    "total_minutes",
+    "minutes_per_match",
+    "goals_per_90",
+    "assists_per_90",
+    "yellow_cards_per_90",
+    "red_cards_per_90",
+    "international_caps",
+    "cl_appearances",
+    "el_appearances",
+    "is_top5_league",
+    "club_national_team_players",
+    "club_stadium_seats",
+    "club_foreigners_pct",
+    "recent_minutes",
+    "recent_goals_per_90",
+    "recent_assists_per_90",
+    "recent_cl_appearances",
+    "position",
+    "foot",
+    "league_group"
+  ],
+  "evaluation_metrics": [
+    {
+      "Model": "Linear Regression",
+      "Train_R2_Log": 0.7481582631674839,
+      "R2_Log": 0.7574519751289417,
+      "Overfit_Gap_Log": -0.009293711961457785,
+      "RMSE_Log": 0.772670891639379,
+      "MAE_Log": 0.5945897845822289,
+      "Train_R2_EUR": 0.5607628276849127,
+      "R2_EUR": 0.7350402509699827,
+      "RMSE_EUR": 5213281.1315049445,
+      "MAE_EUR": 2073425.9163775332
+    },
+    {
+      "Model": "Random Forest",
+      "Train_R2_Log": 0.9133078628709811,
+      "R2_Log": 0.8079132264083726,
+      "Overfit_Gap_Log": 0.10539463646260849,
+      "RMSE_Log": 0.6876135265116885,
+      "MAE_Log": 0.5280365442880969,
+      "Train_R2_EUR": 0.8817269246662516,
+      "R2_EUR": 0.7840323156035134,
+      "RMSE_EUR": 4706689.830456871,
+      "MAE_EUR": 1806288.3342144198
+    },
+    {
+      "Model": "XGBoost",
+      "Train_R2_Log": 0.9230408068818076,
+      "R2_Log": 0.8412634429087994,
+      "Overfit_Gap_Log": 0.08177736397300817,
+      "RMSE_Log": 0.6250779204859512,
+      "MAE_Log": 0.4745436899930856,
+      "Train_R2_EUR": 0.9316521830799194,
+      "R2_EUR": 0.8536533210506407,
+      "RMSE_EUR": 3874472.9143144717,
+      "MAE_EUR": 1576590.166704794
+    }
+  ],
+  "best_params": {
+    "Random Forest": {
+      "model__n_estimators": 300,
+      "model__min_samples_split": 8,
+      "model__min_samples_leaf": 4,
+      "model__max_features": 0.7,
+      "model__max_depth": 14
+    },
+    "XGBoost": {
+      "model__subsample": 0.8,
+      "model__reg_lambda": 1.0,
+      "model__reg_alpha": 0.5,
+      "model__n_estimators": 600,
+      "model__min_child_weight": 20,
+      "model__max_depth": 6,
+      "model__learning_rate": 0.03,
+      "model__colsample_bytree": 0.7
+    }
+  },
+  "cv_rmse_log": {
+    "Linear Regression": 0.7889513490680569,
+    "Random Forest": 0.6928406676751176,
+    "XGBoost": 0.6288881771616365
+  },
+  "selection_metric": "5-fold train CV RMSE (log)",
+  "random_state": 42,
+  "train_players": 8125,
+  "test_players": 2032,
+  "total_players": 10157,
+  "trained_at_utc": "2026-12-02T12:39:37.772526+00:00",
+  "post_valuation_appearances_excluded": 14014,
+  "limitations": [
+    "Club identity and league come from the dated valuation; club statistics, contract and international caps remain current snapshots.",
+    "OOF scoring excludes the player from fitting; hyperparameters were selected on the overall training partition.",
+    "Undervalued is a model signal relative to Transfermarkt, not proof of investment value."
+  ],
+  "dataset_sha256": "8d7f7b4995e439c4fd5c418a1c7f4d4440d75085fef7105f62458a141fe04e5d",
+  "artifact_sha256": {
+    "best_model.joblib": "d3f392db795887ad6e171afa506ee484a38dc976ffb7faa0ba0f08cbb4f025f2",
+    "all_models.joblib": "c0e3658436f6c5105940e26b121c0842af6778a54650c31a62308cefe9b182f0",
+    "preprocessor.joblib": "b1b8b40046bedc8ef0a79d2fc3e0c6016f5e756706296390c525ecc17a63a024",
+    "scouting_models.joblib": "d7d75708548ed91296ee6f00bcb0b879e6483082866015a18798e1f4346f40dd"
+  },
+  "uncertainty_calibration": {
+    "q_log": 1.0136825109449177,
+    "coverage": 0.9,
+    "n_calibration": 8125,
+    "method": "train_oof_absolute_log_residual",
+    "source": "train_oof_only",
+    "interpretation": "Empirical marginal OOF range; not guaranteed individual coverage. Tuning was not nested."
+  },
+  "regularization_summary": {
+    "promoted": false,
+    "baseline_cv": {
+      "rmse_log": 0.6288881771616365,
+      "gap_log": 0.21149005907599405,
+      "train_rmse_log": 0.4173981180856424,
+      "fold_rmse_log": [
+        0.6295148462777035,
+        0.6138134278394443,
+        0.6429670106256488,
+        0.6087322953143252,
+        0.6494133057510606
+      ],
+      "mae_eur": 1739737.9564561783,
+      "band_mae_eur": [
+        271763.8786511973,
+        1091969.4634422548,
+        4224171.31261392,
+        12291293.531630773
+      ]
+    },
+    "selected_cv": {
+      "rmse_log": 0.6288881771616365,
+      "gap_log": 0.21149005907599405,
+      "train_rmse_log": 0.4173981180856424,
+      "fold_rmse_log": [
+        0.6295148462777035,
+        0.6138134278394443,
+        0.6429670106256488,
+        0.6087322953143252,
+        0.6494133057510606
+      ],
+      "mae_eur": 1739737.9564561783,
+      "band_mae_eur": [
+        271763.8786511973,
+        1091969.4634422548,
+        4224171.31261392,
+        12291293.531630773
+      ]
+    },
+    "selected_params": {
+      "model__subsample": 0.8,
+      "model__reg_lambda": 1.0,
+      "model__reg_alpha": 0.5,
+      "model__n_estimators": 600,
+      "model__min_child_weight": 20,
+      "model__max_depth": 6,
+      "model__learning_rate": 0.03,
+      "model__colsample_bytree": 0.7
+    },
+    "trials": 24,
+    "eligible_candidates": 0,
+    "gate": "CV RMSE -0.001; >=4/5 folds improve; gap -0.01; MAE <=+1%; each price band <=+5%",
+    "decision_source": "train_cv_only",
+    "decided_at_utc": "2026-12-02T13:48:47.982528+00:00",
+    "phase": "focused",
+    "screening_trials": 32,
+    "total_trials": 56,
+    "holdout_before": {
+      "Model": "XGBoost",
+      "Train_R2_Log": 0.9230408068818076,
+      "R2_Log": 0.8412634429087994,
+      "Overfit_Gap_Log": 0.08177736397300817,
+      "RMSE_Log": 0.6250779204859512,
+      "MAE_Log": 0.4745436899930856,
+      "Train_R2_EUR": 0.9316521830799194,
+      "R2_EUR": 0.8536533210506407,
+      "RMSE_EUR": 3874472.9143144717,
+      "MAE_EUR": 1576590.166704794
+    },
+    "holdout_after": {
+      "Model": "XGBoost",
+      "Train_R2_Log": 0.9230408068818076,
+      "R2_Log": 0.8412634429087994,
+      "Overfit_Gap_Log": 0.08177736397300817,
+      "RMSE_Log": 0.6250779204859512,
+      "MAE_Log": 0.4745436899930856,
+      "Train_R2_EUR": 0.9316521830799194,
+      "R2_EUR": 0.8536533210506407,
+      "RMSE_EUR": 3874472.9143144717,
+      "MAE_EUR": 1576590.166704794
+    },
+    "holdout_empirical_coverage": 0.8946850393700787,
+    "holdout_coverage_used_for_selection": false
+  },
+  "calibrated_at_utc": "2026-12-02T13:48:49.236331+00:00"
+}

@@ -15,3 +15,8 @@ venv/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local training inputs and recovery artifacts
+dataset/archive/
+dataset/archieves/
+.superpowers/
