@@ -1,3 +1,4 @@
+import { formatLeague } from '@/lib/leagues'
 import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { ErrorBanner } from '@/components/ErrorBanner'
@@ -95,6 +96,19 @@ function BenchmarksPage() {
         </p>
       </div>
 
+      <section className="space-y-2 text-sm text-neutral-700">
+        <h2 className="font-semibold">Pemilihan model dan batas interpretasi</h2>
+        <p>Model dipilih melalui {metadata.selection_metric}. Train: {metadata.train_players?.toLocaleString()} pemain; holdout test: {metadata.test_players?.toLocaleString()} pemain.</p>
+        <ul className="list-disc pl-5">{Object.entries(metadata.cv_rmse_log).map(([name, score]) => <li key={name}>{name}: CV RMSE log {score.toFixed(4)}</li>)}</ul>
+        <ul className="list-disc pl-5">{metadata.limitations.map((text) => <li key={text}>{text}</li>)}</ul>
+      </section>
+      {metadata.regularization_summary ? <section className="space-y-2 text-sm text-neutral-700">
+        <h2 className="font-semibold">Eksperimen regularisasi</h2>
+        <p>{metadata.regularization_summary.total_trials ?? metadata.regularization_summary.trials} kandidat dinilai melalui train CV. {metadata.regularization_summary.promoted ? 'Kandidat baru lolos kriteria dan dipakai.' : 'Model pembanding dipertahankan karena kandidat belum lolos kriteria.'}</p>
+        <p>CV RMSE log: {metadata.regularization_summary.baseline_cv.rmse_log.toFixed(4)} → {metadata.regularization_summary.selected_cv.rmse_log.toFixed(4)}. Gap RMSE train–validasi: {metadata.regularization_summary.baseline_cv.gap_log.toFixed(4)} → {metadata.regularization_summary.selected_cv.gap_log.toFixed(4)}.</p>
+        <p>Cakupan rentang empiris pada holdout: {(metadata.regularization_summary.holdout_empirical_coverage * 100).toFixed(1)}%. Hasil holdout ini tidak dipakai memilih kandidat.</p>
+      </section> : null}
+      {metadata.uncertainty_calibration ? <p className="text-sm text-neutral-700">Rentang empiris {(metadata.uncertainty_calibration.coverage * 100).toFixed(0)}% dikalibrasi dari {metadata.uncertainty_calibration.n_calibration.toLocaleString()} galat OOF train. Cakupan individual atau tiap kelompok pemain tidak dijamin.</p> : null}
       {/* Evaluation Metrics */}
       <section className="space-y-2">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-neutral-700">
@@ -251,10 +265,10 @@ function BenchmarksPage() {
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {options.map((opt) => (
                       <span
-                        key={opt}
+                        key={cat === 'league_group' ? formatLeague(opt) : opt}
                         className="rounded border border-neutral-300 bg-neutral-50 px-2 py-0.5 text-xs text-neutral-800"
                       >
-                        {opt}
+                        {cat === 'league_group' ? formatLeague(opt) : opt}
                       </span>
                     ))}
                   </div>

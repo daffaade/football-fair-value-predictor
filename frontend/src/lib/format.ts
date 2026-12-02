@@ -23,7 +23,7 @@ const FEATURE_LABELS: Record<string, string> = {
   recent_cl_appearances: 'Recent CL Apps',
   position: 'Position',
   foot: 'Preferred Foot',
-  league_group: 'League Group',
+  league_group: 'Liga',
 }
 
 export function formatEurCompact(value: number | null | undefined): string {

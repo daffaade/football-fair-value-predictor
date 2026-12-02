@@ -4,6 +4,7 @@ import { Link } from '@tanstack/react-router'
 import { Search, X } from 'lucide-react'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { formatEurCompact } from '@/lib/format'
+import { formatLeague } from '@/lib/leagues'
 import { playersQueryOptions } from '@/lib/queries'
 import type { PlayerRecord } from '@/lib/types'
 
@@ -178,7 +179,8 @@ export function SimulatorPlayerPicker({
                             {player.name}
                           </div>
                           <div className="truncate text-xs text-neutral-500">
-                            {player.current_club_name} · {player.league_group} ·{' '}
+                            {player.current_club_name} ·{' '}
+                            {formatLeague(player.league_group)} ·{' '}
                             {player.position}
                           </div>
                         </div>
@@ -226,7 +228,8 @@ export function SimulatorPlayerPicker({
                 </div>
                 <div className="truncate text-xs text-neutral-600">
                   {prefilledPlayer.current_club_name} ·{' '}
-                  {prefilledPlayer.league_group} · {prefilledPlayer.position}
+                  {formatLeague(prefilledPlayer.league_group)} ·{' '}
+                  {prefilledPlayer.position}
                 </div>
               </div>
             </div>

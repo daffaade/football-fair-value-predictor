@@ -10,7 +10,7 @@ DATA_PATH = Path(
     os.getenv("DATA_PATH", str(REPO_ROOT / "dataset" / "processed" / "players_clean.csv"))
 )
 RAW_PLAYERS_PATH = Path(
-    os.getenv("RAW_PLAYERS_PATH", str(REPO_ROOT / "dataset" / "players.csv"))
+    os.getenv("RAW_PLAYERS_PATH", str(REPO_ROOT / "dataset" / "archive" / "players.csv"))
 )
 
 _default_cors = [

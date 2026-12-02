@@ -6,12 +6,14 @@ import { ErrorBanner } from '@/components/ErrorBanner'
 import { ModelComparisonTable } from '@/components/ModelComparisonTable'
 import { ShapChart } from '@/components/ShapChart'
 import { SimulatorPlayerPicker } from '@/components/SimulatorPlayerPicker'
+import { UncertaintySummary } from '@/components/UncertaintySummary'
 import { ValuationBadge } from '@/components/ValuationBadge'
 import {
   formatEurCompact,
   formatSignedEurCompact,
   formatSignedPct,
 } from '@/lib/format'
+import { formatLeague } from '@/lib/leagues'
 import {
   metadataQueryOptions,
   playerPredictQueryOptions,
@@ -239,7 +241,7 @@ function buildDefaultFeatures(metadata: MetadataResponse): PlayerFeatures {
   }
 
   const defaultLeague =
-    metadata.categorical_options.league_group?.[0] ?? 'GB1'
+    metadata.categorical_options.league_group?.[0] ?? 'Other'
 
   return {
     age: Math.round(med('age', 24)),
@@ -527,24 +529,33 @@ function SimulatorWorkspace({
   const [activeScenario, setActiveScenario] = useState<ScenarioId | null>(null)
   const [showAdvanced, setShowAdvanced] = useState<boolean>(false)
 
+  const normalizedInitialActual =
+    initialActualValueEur !== null && initialActualValueEur >= 0.01
+      ? initialActualValueEur
+      : null
+  const normalizedCurrentActual =
+    actualMarketValue !== undefined && actualMarketValue >= 0.01
+      ? actualMarketValue
+      : null
+
   const baselinePayload = useMemo<PredictRequest>(
     () => ({
       ...initialFeatures,
-      actual_market_value_eur: initialActualValueEur,
+      actual_market_value_eur: normalizedInitialActual,
       fair_margin_pct: 10,
       include_shap: true,
     }),
-    [initialFeatures, initialActualValueEur],
+    [initialFeatures, normalizedInitialActual],
   )
 
   const currentPayload = useMemo<PredictRequest>(
     () => ({
       ...features,
-      actual_market_value_eur: actualMarketValue ?? null,
+      actual_market_value_eur: normalizedCurrentActual,
       fair_margin_pct: fairMarginPct,
       include_shap: true,
     }),
-    [features, actualMarketValue, fairMarginPct],
+    [features, normalizedCurrentActual, fairMarginPct],
   )
 
   const [debouncedPayload, setDebouncedPayload] =
@@ -596,8 +607,7 @@ function SimulatorWorkspace({
     [features, initialFeatures],
   )
 
-  const isActualModified =
-    (actualMarketValue ?? null) !== initialActualValueEur
+  const isActualModified = normalizedCurrentActual !== normalizedInitialActual
   const isMarginModified = fairMarginPct !== 10
 
   const advancedModifiedCount = useMemo(() => {
@@ -839,7 +849,9 @@ function SimulatorWorkspace({
                         isModified={
                           features.league_group !== initialFeatures.league_group
                         }
-                        baselineLabel={initialFeatures.league_group}
+                        baselineLabel={formatLeague(
+                          initialFeatures.league_group,
+                        )}
                       />
                     </div>
                     <select
@@ -850,7 +862,7 @@ function SimulatorWorkspace({
                     >
                       {leagues.map((opt) => (
                         <option key={opt} value={opt}>
-                          {opt}
+                          {formatLeague(opt)}
                         </option>
                       ))}
                     </select>
@@ -1074,7 +1086,7 @@ function SimulatorWorkspace({
                       <DraftNumberInput
                         id="sim-actual-eur"
                         value={actualMarketValue}
-                        min={0}
+                        min={0.01}
                         allowEmpty
                         placeholder="Leave blank to skip gap check"
                         onCommit={(next) => setActualMarketValue(next)}
@@ -1242,6 +1254,13 @@ function SimulatorWorkspace({
                   }
                 />
               </div>
+
+              <UncertaintySummary
+                interval={activePrediction.prediction_interval}
+                outside={
+                  activePrediction.valuation?.outside_prediction_interval
+                }
+              />
 
               <ShapChart shap={activePrediction.shap} maxItems={10} />
             </div>

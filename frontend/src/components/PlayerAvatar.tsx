@@ -89,6 +89,8 @@ export function PlayerAvatar({
           referrerPolicy="no-referrer"
           loading="lazy"
           decoding="async"
+          width={size === 'sm' ? 40 : 80}
+          height={size === 'sm' ? 40 : 96}
           onLoad={() => setLoadedSrc(resolvedSrc)}
           onError={() => setFailedSrc(resolvedSrc)}
           className={`h-full w-full transition-opacity duration-150 ${

@@ -10,6 +10,7 @@ import {
   YAxis,
 } from 'recharts'
 import { formatFeatureName } from '@/lib/format'
+import { formatLeague } from '@/lib/leagues'
 import type { ShapExplanation } from '@/lib/types'
 
 interface ShapChartProps {
@@ -74,7 +75,7 @@ export function ShapChart({ shap, maxItems = 12 }: ShapChartProps) {
     .sort((a, b) => Math.abs(b.shap_value) - Math.abs(a.shap_value))
     .slice(0, maxItems)
     .map((item) => {
-      const formattedValue = formatShapValue(item.value)
+      const formattedValue = item.feature === 'league_group' ? formatLeague(String(item.value)) : formatShapValue(item.value)
       return {
         feature: item.feature,
         label: `${formatFeatureName(item.feature)} (${formattedValue})`,

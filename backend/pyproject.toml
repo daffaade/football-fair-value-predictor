@@ -1,7 +1,7 @@
 [project]
 name = "backend"
 version = "0.1.0"
-description = "Add your description here"
+description = "Football market-value prediction API and reproducible training pipeline"
 readme = "README.md"
 authors = [
     { name = "GibranMaulana", email = "narbiganaluam@gmail.com" }, { name = "Muhammad Daffa Ade Nugraha", email = "daffa.ade23@gmail.com" }
@@ -23,3 +23,15 @@ backend = "backend:main"
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+training = [
+    "ipykernel>=7.4.0",
+    "ipython>=9.19.1",
+    "matplotlib>=3.11.2",
+    "nbconvert>=7.17.2",
+    "seaborn>=0.13.2",
+]
