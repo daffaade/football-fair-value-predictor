@@ -22,6 +22,7 @@ export function SimulatorPlayerPicker({
   const [searchInput, setSearchInput] = useState('')
   const [debouncedQuery, setDebouncedQuery] = useState('')
   const [isOpen, setIsOpen] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(-1)
   const containerRef = useRef<HTMLDivElement | null>(null)
   const inputRef = useRef<HTMLInputElement | null>(null)
 
@@ -60,9 +61,16 @@ export function SimulatorPlayerPicker({
   })
 
   const results = playersQuery.data?.items ?? []
+  const clampedActiveIndex =
+    activeIndex >= 0 && activeIndex < results.length ? activeIndex : -1
+  const activeOptionId =
+    isOpen && clampedActiveIndex >= 0
+      ? `sim-player-option-${results[clampedActiveIndex].player_id}`
+      : undefined
 
   const handleSelect = (playerId: number) => {
     setIsOpen(false)
+    setActiveIndex(-1)
     setSearchInput('')
     setDebouncedQuery('')
     onSelectPlayer(playerId)
@@ -77,7 +85,27 @@ export function SimulatorPlayerPicker({
         onKeyDown={(e) => {
           if (e.key === 'Escape') {
             setIsOpen(false)
+            setActiveIndex(-1)
             inputRef.current?.blur()
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault()
+            setIsOpen(true)
+            if (results.length > 0) {
+              setActiveIndex((prev) =>
+                prev < 0 || prev >= results.length - 1 ? 0 : prev + 1,
+              )
+            }
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault()
+            setIsOpen(true)
+            if (results.length > 0) {
+              setActiveIndex((prev) =>
+                prev <= 0 ? results.length - 1 : prev - 1,
+              )
+            }
+          } else if (e.key === 'Enter' && isOpen && clampedActiveIndex >= 0) {
+            e.preventDefault()
+            handleSelect(results[clampedActiveIndex].player_id)
           }
         }}
       >
@@ -99,12 +127,14 @@ export function SimulatorPlayerPicker({
             role="combobox"
             aria-expanded={isOpen}
             aria-controls="sim-player-picker-listbox"
+            aria-activedescendant={activeOptionId}
             aria-autocomplete="list"
             value={searchInput}
             placeholder="Search player or club (e.g. Bellingham, Pedri)…"
             onFocus={() => setIsOpen(true)}
             onChange={(e) => {
               setSearchInput(e.target.value)
+              setActiveIndex(-1)
               setIsOpen(true)
             }}
             className="w-full rounded border border-neutral-300 bg-white py-1.5 pl-8 pr-8 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-500 focus:outline-none"
@@ -116,6 +146,7 @@ export function SimulatorPlayerPicker({
               onClick={() => {
                 setSearchInput('')
                 setDebouncedQuery('')
+                setActiveIndex(-1)
                 inputRef.current?.focus()
               }}
               className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700"
@@ -154,18 +185,25 @@ export function SimulatorPlayerPicker({
               </div>
             ) : (
               <ul className="divide-y divide-neutral-100">
-                {results.map((player) => {
+                {results.map((player, idx) => {
                   const isSelected =
                     prefilledPlayer?.player_id === player.player_id
+                  const isActive = idx === clampedActiveIndex
                   return (
                     <li key={player.player_id}>
                       <button
+                        id={`sim-player-option-${player.player_id}`}
                         type="button"
                         role="option"
-                        aria-selected={isSelected}
+                        aria-selected={isSelected || isActive}
+                        onMouseEnter={() => setActiveIndex(idx)}
                         onClick={() => handleSelect(player.player_id)}
                         className={`flex w-full items-center gap-3 px-3 py-2 text-left transition-colors hover:bg-neutral-100 ${
-                          isSelected ? 'bg-neutral-50' : ''
+                          isActive
+                            ? 'bg-neutral-100'
+                            : isSelected
+                              ? 'bg-neutral-50'
+                              : ''
                         }`}
                       >
                         <PlayerAvatar
